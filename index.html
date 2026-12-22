@@ -484,18 +484,20 @@ function buildPosterDataURL(){
   const FONT = '"PingFang SC","Microsoft YaHei",sans-serif';
   // 白底
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,W,H);
-  // 顶部品牌条
-  ctx.fillStyle = '#FE6C04'; ctx.fillRect(0,0,W,110);
+  // 顶部品牌条（用 logo 自身橙色，logo 无缝占满）
+  ctx.fillStyle = '#FF7B00'; ctx.fillRect(0,0,W,110);
   const logo = document.querySelector('header .logo');
   if(logo && logo.complete && logo.naturalWidth){
-    ctx.fillStyle = '#ffffff';
-    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(34,25,60,60,14); ctx.fill(); }
-    else ctx.fillRect(34,25,60,60);
-    ctx.drawImage(logo, 38, 29, 52, 52);
+    ctx.save();
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(34,25,60,60,14); else ctx.rect(34,25,60,60);
+    ctx.clip();
+    ctx.drawImage(logo, 34, 25, 60, 60);
+    ctx.restore();
   }
   ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
   ctx.font = '800 38px ' + FONT; ctx.fillText('XT展会通', 112, 62);
-  ctx.font = '500 21px ' + FONT; ctx.fillText('2027展会全知道，获客一码通', 112, 92);
+  ctx.font = '500 21px ' + FONT; ctx.fillText('展会全知道，获客一码通', 112, 92);
   // 二维码（上）
   const q = 430, qx = (W-q)/2, qy = 160;
   ctx.imageSmoothingEnabled = false;
