@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XT展会通 · 2027全年展会</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --blue:#FE6C04; --blue-dark:#803500; --bg:#F6F6F6; --card:#ffffff;
+  --text:#20242c; --muted:#8a8f9c; --line:#e9e9e9;
+  --green:#1f7a4d; --green-bg:#e8f4ee; --orange:#9a5b2b; --orange-bg:#FFF7F2;
+  --gray:#6b7385; --gray-bg:#f0f0f0; --red:#c02626; --red-bg:#fdeaea;
+  --purple:#803500; --purple-bg:#FFE3D0; --brand-tint:#FFF7F2; --peach:#FFE3D0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header{background:#fff;color:var(--text);padding:20px 0;border-bottom:3px solid var(--blue);position:relative}
+header .wrap{padding:0 16px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+header .titles{flex:1}
+header h1{font-size:24px;font-weight:800;letter-spacing:1px;color:var(--text)}
+header h1 em{font-style:normal;color:var(--blue)}
+header .sub{font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+header .logo{width:56px;height:56px;border-radius:14px;flex:none}
+.tabs{display:flex;gap:8px;margin:16px 0 12px}
+.tab{padding:9px 20px;border-radius:8px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:15px;font-weight:600;color:var(--muted)}
+.tab.active{background:#fff;color:var(--blue);border-color:var(--line);border-bottom:3px solid var(--blue)}
+.panel{display:none}.panel.active{display:block}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters select,.filters input[type=search]{padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;background:#fff;color:var(--text);max-width:180px}
+.filters input[type=search]{flex:1;min-width:160px;max-width:none}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--blue);color:#fff}
+.viewseg{display:flex;gap:4px;margin-bottom:10px;background:var(--brand-tint);border:1px solid var(--peach);border-radius:12px;padding:4px}
+.viewseg button{flex:1;border:2px solid transparent;background:transparent;padding:10px 10px;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted);border-radius:9px}
+.viewseg button.on{background:#fff;color:var(--blue);border-color:var(--blue)}
+.viewnote{font-size:12px;color:var(--muted);margin:-4px 2px 8px}
+.chk{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text);cursor:pointer;white-space:nowrap}
+.stats{margin:10px 2px;font-size:13px;color:var(--muted)}
+.stats b{color:var(--blue)}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h3{font-size:15px;font-weight:600;line-height:1.45}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.badge{font-size:12px;padding:2px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
+.b-grade-S{background:var(--blue-dark);color:#fff}
+.b-grade-A{background:var(--peach);color:var(--blue-dark)}
+.b-grade-B{background:var(--brand-tint);color:var(--orange)}
+.b-grade-C,.b-grade-D{background:var(--gray-bg);color:var(--gray)}
+.b-domestic{background:var(--brand-tint);color:var(--blue-dark)}
+.b-overseas{background:var(--green-bg);color:var(--green)}
+.b-确认{background:var(--green-bg);color:var(--green)}
+.b-推荐{background:var(--orange-bg);color:var(--orange)}
+.b-待定{background:var(--gray-bg);color:var(--gray)}
+.b-test{background:var(--purple-bg);color:var(--purple)}
+.b-co{background:var(--gray-bg);color:var(--gray)}
+.meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.meta span b{color:var(--text);font-weight:600}
+.btn{border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:active{background:var(--blue-dark)}
+.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn[disabled]{background:var(--gray-bg);color:var(--muted);cursor:not-allowed}
+.block-label{font-size:12px;color:var(--muted);margin-top:5px;text-align:right}
+.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.detail.open{display:block}
+.detail div{margin:3px 0}
+.detail a{color:var(--blue);word-break:break-all}
+.more{font-size:12px;color:var(--blue);cursor:pointer;margin-top:6px;display:inline-block}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:40px;text-align:center;color:var(--muted)}
+/* modal */
+.mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;align-items:center;justify-content:center;padding:16px}
+.mask.open{display:flex}
+.modal{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.modal h3{font-size:16px;margin-bottom:4px}
+.modal .msub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.modal label{font-size:13px;font-weight:600;display:block;margin:10px 0 5px}
+.modal label .warn{color:var(--red);font-weight:600;font-size:12px}
+.modal input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.modal .row{display:flex;gap:8px;margin-top:14px}
+.modal .row .btn{flex:1}
+.linkbox{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;word-break:break-all;color:var(--text)}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
+.qrbox .qr{padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.qrbox img,.qrbox canvas{display:block}
+.hint{font-size:12px;color:var(--green);margin-top:8px}
+.err{font-size:13px;color:var(--red);margin-top:8px}
+.close{float:right;border:none;background:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1}
+/* records */
+.rec-search{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;gap:8px;flex-wrap:wrap}
+.rec-search input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:10px}
+.rec h4{font-size:14px}
+.rec .rmeta{font-size:12px;color:var(--muted);margin:4px 0}
+.rec .rlink{font-size:12px;word-break:break-all;background:var(--bg);border-radius:6px;padding:7px 9px;margin:6px 0}
+.rec .rbtns{display:flex;gap:8px;margin-top:8px}
+.rec .rbtns .btn{padding:6px 14px;font-size:13px}
+footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:640px){
+  .card .top{flex-direction:column}
+  .filters select{max-width:none;flex:1}
+  header h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="titles">
+      <h1><em>XT</em>展会通</h1>
+      <div class="sub">展会全知道，获客一码通</div>
+    </div>
+    <img class="logo" src="data:image/png;base64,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" alt="XTransfer">
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" data-tab="board">展会看板</div>
+    <div class="tab" data-tab="records">我的生成记录</div>
+  </div>
+
+  <!-- 展会看板 -->
+  <div class="panel active" id="panel-board">
+    <div class="viewseg" id="segView">
+      <button data-v="xt" class="on">XT参展 · 近30天</button>
+      <button data-v="all">全年外部展会清单</button>
+    </div>
+    <div class="viewnote" id="viewNote"></div>
+    <div class="filters">
+      <div class="seg" id="segScope">
+        <button data-v="" class="on">全部</button>
+        <button data-v="domestic">国内</button>
+        <button data-v="overseas">海外</button>
+      </div>
+      <select id="fRegion"><option value="">省/国家</option></select>
+      <select id="fCity"><option value="">城市</option></select>
+      <select id="fGrade">
+        <option value="">展会等级</option>
+        <option>S</option><option>A</option><option>B</option><option>C</option><option>D</option>
+      </select>
+      <select id="fScale">
+        <option value="">展商规模</option>
+        <option value="2000+">≥2000家</option>
+        <option value="1000-1999">1000–1999家</option>
+        <option value="300-999">300–999家</option>
+        <option value="0-299">&lt;300家</option>
+        <option value="unknown">未知</option>
+      </select>
+      <select id="fMonth" style="display:none">
+        <option value="">月份</option>
+        <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
+        <option value="4">4月</option><option value="5">5月</option><option value="6">6月</option>
+        <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
+        <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
+      </select>
+      <select id="fIntent" style="display:none">
+        <option value="">参与意向</option>
+        <option>确认</option><option>推荐</option><option>待定</option>
+      </select>
+      <input type="search" id="fKw" placeholder="搜索展会名 / 行业 / 城市…">
+      <label class="chk"><input type="checkbox" id="fGen"> 仅看可生成</label>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <!-- 我的记录 -->
+  <div class="panel" id="panel-records">
+    <div class="rec-search">
+      <input id="recCode" placeholder="输入你的邀请码，查询已生成的专属链接" maxlength="32">
+      <button class="btn btn-primary" id="recBtn">查询记录</button>
+    </div>
+    <div class="stats" id="recStats"></div>
+    <div id="recList"></div>
+  </div>
+
+  <footer>
+    数据来源：2027全年外部展会搜集（评估版）· 每周更新<br>
+    生成规则：参与意向「确认」＋ 开展日在未来30天内或展期中 ＋ 已配置 source 码 · 邀请码一人一码，请妥善保管
+  </footer>
+</div>
+
+<!-- 生成/二维码弹窗 -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <button class="close" id="mClose">×</button>
+    <h3 id="mTitle"></h3>
+    <div class="msub" id="mSub"></div>
+    <div id="mInputArea">
+      <label>你的邀请码 <span class="warn">（邀请码为纯数字，非员工工号，勿填错！）</span></label>
+      <input id="mCode" placeholder="输入你的专属邀请码" maxlength="32">
+      <div class="row">
+        <button class="btn btn-primary" id="mGen">生成专属链接＋二维码</button>
+      </div>
+    </div>
+    <div class="err" id="mErr" style="display:none"></div>
+    <div id="mResult" style="display:none">
+      <div class="linkbox" id="mLink"></div>
+      <div class="row">
+        <button class="btn btn-ghost" id="mCopy">复制链接</button>
+        <button class="btn btn-primary" id="mDown">下载二维码</button>
+      </div>
+      <div class="qrbox"><div class="qr" id="mQr"></div></div>
+      <div class="hint" id="mHint">已保存到你的生成记录，下次输码即可找回</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 静态外链版数据层：展会读同目录 events.json；生成记录存本机浏览器（正式版切服务端数据库）
+(function(){
+  const origFetch = window.fetch.bind(window);
+  let cache = null;
+  const today = () => new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
+  const addDays = (iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
+  function elig(e,t,h){
+    if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
+    if(e.test_override) return {can:true,reason:null,label:'测试白名单'};
+    if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'参与意向未确认'};
+    if(!e.start_date||!e.end_date) return {can:false,reason:'no_date',label:'展期待公布'};
+    if(e.start_date<=h&&e.end_date>=t) return {can:true,reason:null,label:''};
+    return {can:false,reason:'out_of_window',label:'不在近30天生成窗口'};
+  }
+  const resp = (ok,obj)=>({ok, json:async()=>obj});
+  const recs = ()=>{ try{return JSON.parse(localStorage.getItem('xt_expo_records')||'[]');}catch(e){return [];} };
+  const saveRecs = r=>{ try{localStorage.setItem('xt_expo_records', JSON.stringify(r));}catch(e){} };
+  async function events(){ if(!cache){ const r = await origFetch('events.json'); cache = await r.json(); } return cache; }
+  window.fetch = async (url, opts={}) => {
+    const u = String(url);
+    if(u.indexOf('/api/events')===0 || u.indexOf('api/events')===0){
+      const evs = await events(); const t=today(), h=addDays(t,30);
+      const out = evs.map(e=>{const g=elig(e,t,h);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label});});
+      return resp(true,{today:t,horizon:h,window_days:30,events:out});
+    }
+    if(u.indexOf('/api/generate')===0){
+      const b = JSON.parse(opts.body||'{}');
+      const code=String(b.code||'').trim(), id=String(b.event_id||'').trim();
+      if(!/^\d{3,32}$/.test(code)) return resp(false,{error:'邀请码为纯数字（3–32位），非员工工号，请核对后重试'});
+      const evs = await events(); const ev = evs.find(e=>e.id===id);
+      if(!ev) return resp(false,{error:'活动不存在'});
+      const t=today(), h=addDays(t,30); const g=elig(ev,t,h);
+      if(!g.can) return resp(false,{error:'该活动当前不可生成：'+g.label});
+      const link='https://www.xtransfer.cn/register?businessSource='+encodeURIComponent(ev.source_code)+'&code='+encodeURIComponent(code);
+      const rs=recs(); const now=new Date().toISOString();
+      const ex=rs.find(r=>r.promo_code===code&&r.event_id===id);
+      if(ex){ex.last_generated_at=now;ex.link=link;} else rs.push({id:rs.length+1,promo_code:code,event_id:id,event_name:ev.name,business_source:ev.source_code,link,created_at:now,last_generated_at:now});
+      saveRecs(rs);
+      return resp(true,{link,code,event:{id:ev.id,name:ev.name,date_text:ev.date_text,start_date:ev.start_date,end_date:ev.end_date,city:ev.city,venue:ev.venue,source_code:ev.source_code}});
+    }
+    if(u.indexOf('/api/records')===0){
+      const code=String(new URL(u,location.origin).searchParams.get('code')||'').trim();
+      if(!/^\d{3,32}$/.test(code)) return resp(false,{error:'邀请码为纯数字（3–32位），非员工工号'});
+      return resp(true,{code,records:recs().filter(r=>r.promo_code===code).sort((a,b)=>b.last_generated_at.localeCompare(a.last_generated_at))});
+    }
+    return origFetch(url,opts);
+  };
+})();
+</script>
+<script>
+let EVENTS = [], TODAY = '', HORIZON = '';
+let curEvent = null, curLink = '', curQrName = '', curMeta = null;
+function shortName(e){
+  let s = e.approval_name || e.name || '';
+  s = s.replace(/^\d{6}/, '').replace(/^第[\d一二三四五六七八九十百]+届/, '');
+  s = s.replace(/[（(][^）)]*[）)]/g, '').trim();
+  return s.length > 18 ? s.slice(0, 18) + '…' : s;
+}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function rememberCode(c){ try{ localStorage.setItem('xt_expo_code', c); }catch(e){} }
+function savedCode(){ try{ return localStorage.getItem('xt_expo_code') || ''; }catch(e){ return ''; } }
+
+// ---------- 数据加载 ----------
+async function loadEvents(){
+  try{
+    const r = await fetch('/api/events');
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || '加载失败');
+    EVENTS = j.events; TODAY = j.today; HORIZON = j.horizon;
+    buildFilterOptions(); render();
+  }catch(e){
+    $('list').innerHTML = '<div class="empty">数据加载失败：' + esc(e.message) + '<br><br><button class="btn btn-ghost" onclick="loadEvents()">重试</button></div>';
+  }
+}
+
+// ---------- 筛选 ----------
+let VIEW = 'xt'; // xt=XT参展·近30天（默认）；all=全年外部展会清单
+const F = { scope:'', region:'', city:'', grade:'', scale:'', month:'', intent:'', kw:'', gen:false };
+function monthOf(e){
+  if(e.start_date) return Number(e.start_date.slice(5,7));
+  const m = String(e.month||'').match(/\d{1,2}/);
+  return m ? Number(m[0]) : null;
+}
+function uniq(arr){ return [...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh')); }
+function fillSelect(sel, values, placeholder){
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">' + placeholder + '</option>' + values.map(v=>'<option>'+esc(v)+'</option>').join('');
+  if(values.includes(cur)) sel.value = cur;
+}
+// 视图基础集：XT参展视图＝意向确认＋开展日在今天→今天+30天窗口内（含正在展期）；测试白名单场常驻
+function baseRows(){
+  if(VIEW === 'all') return EVENTS;
+  return EVENTS.filter(e => e.test_override || (e.intent === '确认' && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= TODAY));
+}
+function buildFilterOptions(){ refreshRegionCity(); }
+function refreshRegionCity(){
+  const scoped = baseRows().filter(e => !F.scope || e.scope === F.scope);
+  fillSelect($('fRegion'), uniq(scoped.map(e=>e.region1)), F.scope==='overseas' ? '国家/地区' : '省份');
+  const reg = scoped.filter(e => !F.region || e.region1 === F.region);
+  fillSelect($('fCity'), uniq(reg.map(e=>e.city)), '城市');
+}
+function scaleMatch(n, bucket){
+  if(bucket === 'unknown') return n == null;
+  if(n == null) return false;
+  if(bucket === '2000+') return n >= 2000;
+  const [lo, hi] = bucket.split('-').map(Number);
+  return n >= lo && n <= hi;
+}
+function filtered(){
+  return baseRows().filter(e => {
+    if(F.scope && e.scope !== F.scope) return false;
+    if(F.region && e.region1 !== F.region) return false;
+    if(F.city && e.city !== F.city) return false;
+    if(F.grade && e.grade !== F.grade) return false;
+    if(F.scale && !scaleMatch(e.exhibitor_count, F.scale)) return false;
+    if(VIEW === 'all' && F.month && monthOf(e) !== Number(F.month)) return false;
+    if(VIEW === 'all' && F.intent && e.intent !== F.intent) return false;
+    if(F.gen && !e.can_generate) return false;
+    if(F.kw){
+      const k = F.kw.toLowerCase();
+      const hay = [e.name, e.city, e.venue, e.industry, e.region1, e.approval_name, (e.co_names||[]).join(' ')].join(' ').toLowerCase();
+      if(!hay.includes(k)) return false;
+    }
+    return true;
+  });
+}
+
+// ---------- 渲染 ----------
+function dateLabel(e){
+  if(e.start_date && e.end_date){
+    const s = e.start_date.slice(5).replace('-','.'), t = e.end_date.slice(5).replace('-','.');
+    return e.start_date.slice(0,4) + '.' + s + '–' + t;
+  }
+  return e.date_text || '展期待定';
+}
+function statusChip(e){
+  if(!e.start_date) return '';
+  if(e.end_date < TODAY) return '<span class="badge b-待定">已结束</span>';
+  if(e.start_date <= TODAY) return '<span class="badge b-确认">展期中</span>';
+  if(e.start_date <= HORIZON) return '<span class="badge b-推荐">临近开展</span>';
+  return '';
+}
+function render(){
+  const rows = filtered();
+  const base = baseRows();
+  const genCount = EVENTS.filter(e=>e.can_generate).length;
+  if(VIEW === 'xt'){
+    $('viewNote').textContent = '只显示 XT 确认参展、且开展日在 ' + TODAY + ' → ' + HORIZON + '（未来30天）内的展会，含正在展期；看全部请切「全年外部展会清单」';
+    $('stats').innerHTML = '窗口内 XT 参展 <b>' + base.length + '</b> 场 · 其中可生成 <b>' + base.filter(e=>e.can_generate).length + '</b> 场 · 筛选结果 <b>' + rows.length + '</b> 场';
+  }else{
+    $('viewNote').textContent = '2027 全年外部展会搜集（国内+海外），含未确认参展的评估场次；生成链接仍仅限确认参展且近30天窗口内的活动';
+    $('stats').innerHTML = '全年共 <b>' + EVENTS.length + '</b> 场 · 筛选结果 <b>' + rows.length + '</b> 场';
+  }
+  $('fIntent').style.display = VIEW === 'all' ? '' : 'none';
+  $('fMonth').style.display = VIEW === 'all' ? '' : 'none';
+  if(!rows.length){ $('list').innerHTML = '<div class="empty">没有符合条件的展会，换个筛选试试</div>'; return; }
+  $('list').innerHTML = rows.map(e => {
+    const g = e.grade ? '<span class="badge b-grade-' + esc(e.grade) + '">' + esc(e.grade) + '级</span>' : '';
+    const scope = '<span class="badge ' + (e.scope==='domestic'?'b-domestic':'b-overseas') + '">' + (e.scope==='domestic'?'国内':'海外') + '</span>';
+    const test = e.test_override ? '<span class="badge b-test">测试场</span>' : '';
+    const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
+    const btn = e.can_generate
+      ? '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>'
+      : '<div><button class="btn" disabled>不可生成</button><div class="block-label">' + esc(e.block_label) + '</div></div>';
+    const scale = e.exhibitor_count != null ? '<span>展商 <b>' + e.exhibitor_count + '</b> 家</span>' : (e.exhibitor_raw ? '<span>展商 <b>' + esc(e.exhibitor_raw) + '</b></span>' : '');
+    return '<div class="card">' +
+      '<div class="top"><div style="flex:1">' +
+        '<h3>' + esc(e.name) + '</h3>' +
+        '<div class="badges">' + g + scope + statusChip(e) + test + co + '</div>' +
+        '<div class="meta"><span>📅 <b>' + esc(dateLabel(e)) + '</b></span><span>📍 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '</span><span>🏛 ' + esc(e.venue || '展馆待定') + '</span>' + scale + '</div>' +
+        '<span class="more" onclick="toggleDetail(\'' + e.id + '\', this)">展开详情 ▾</span>' +
+        '<div class="detail" id="d-' + e.id + '">' +
+          ((e.co_names && e.co_names.length) ? '<div>同期同馆联展：' + esc(e.co_names.join('／')) + '（已合并为一场，规模取各展最大值）</div>' : '') +
+          ((e.city_raw && e.city_raw !== e.city) || (e.region1_raw && e.region1_raw !== e.region1) ? '<div>原始表地点：' + esc([e.region1_raw, e.city_raw].filter(Boolean).join(' · ')) + '（已归一为 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '）</div>' : '') +
+          (e.industry ? '<div>行业：' + esc(e.industry) + '</div>' : '') +
+          (e.audience ? '<div>观众规模：' + esc(e.audience) + '</div>' : '') +
+          (e.frequency ? '<div>举办频率：' + esc(e.frequency) + '</div>' : '') +
+          (e.source_code ? '<div>businessSource：' + esc(e.source_code) + '</div>' : '') +
+          '<div>官网：' + (e.website ? '<a href="' + esc(e.website) + '" target="_blank" rel="noopener">' + esc(e.website) + '</a>' : '暂未收录') + '</div>' +
+        '</div>' +
+      '</div><div>' + btn + '</div></div>' +
+    '</div>';
+  }).join('');
+}
+function toggleDetail(id, el){
+  const d = $('d-' + id);
+  d.classList.toggle('open');
+  el.textContent = d.classList.contains('open') ? '收起详情 ▴' : '展开详情 ▾';
+}
+
+// ---------- 生成弹窗 ----------
+function openGen(id){
+  curEvent = EVENTS.find(e=>e.id===id);
+  if(!curEvent) return;
+  $('mTitle').textContent = curEvent.name;
+  $('mSub').textContent = dateLabel(curEvent) + ' · ' + [curEvent.city, curEvent.venue].filter(Boolean).join(' · ');
+  $('mCode').value = savedCode();
+  $('mErr').style.display = 'none';
+  $('mResult').style.display = 'none';
+  $('mInputArea').style.display = 'block';
+  $('mask').classList.add('open');
+  setTimeout(()=> $('mCode').focus(), 100);
+}
+function openQrOnly(rec){
+  curEvent = null; curLink = rec.link;
+  curQrName = rec.event_name + '-' + rec.promo_code;
+  const ev = EVENTS.find(e=>e.id===rec.event_id);
+  curMeta = { code: rec.promo_code, short: ev ? shortName(ev) : rec.event_name, title: rec.event_name, sub: ev ? dateLabel(ev) + ' · ' + [ev.city, ev.venue].filter(Boolean).join(' · ') : '' };
+  $('mTitle').textContent = rec.event_name;
+  $('mSub').textContent = '邀请码 ' + rec.promo_code + ' · businessSource ' + rec.business_source;
+  $('mInputArea').style.display = 'none';
+  $('mErr').style.display = 'none';
+  showResult(rec.link, false);
+  $('mask').classList.add('open');
+}
+function showResult(link, saved){
+  curLink = link;
+  $('mLink').textContent = link;
+  $('mHint').style.display = saved ? 'block' : 'none';
+  $('mResult').style.display = 'block';
+  const box = $('mQr'); box.innerHTML = '';
+  new QRCode(box, { text: link, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+}
+async function doGenerate(){
+  const code = $('mCode').value.trim();
+  if(!/^\d{3,32}$/.test(code)){
+    $('mErr').textContent = '邀请码为纯数字（3–32位），非员工工号，请核对后重试'; $('mErr').style.display = 'block'; return;
+  }
+  $('mErr').style.display = 'none';
+  $('mGen').disabled = true; $('mGen').textContent = '生成中…';
+  try{
+    const r = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ code, event_id: curEvent.id }) });
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || '生成失败');
+    rememberCode(code);
+    curQrName = curEvent.name + '-' + code;
+    curMeta = { code, short: shortName(curEvent), title: curEvent.name, sub: dateLabel(curEvent) + ' · ' + [curEvent.city, curEvent.venue].filter(Boolean).join(' · ') };
+    $('mInputArea').style.display = 'none';
+    showResult(j.link, true);
+  }catch(e){
+    $('mErr').textContent = e.message; $('mErr').style.display = 'block';
+  }finally{
+    $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
+  }
+}
+function buildPosterDataURL(){
+  const qrCv = $('mQr').querySelector('canvas');
+  const qrImg = $('mQr').querySelector('img');
+  if(!qrCv && !qrImg) return null;
+  const meta = curMeta || { code:'', short:curQrName, title:curQrName, sub:'' };
+  const W = 720, H = 1080, S = 2;
+  const cv = document.createElement('canvas');
+  cv.width = W*S; cv.height = H*S;
+  const ctx = cv.getContext('2d');
+  ctx.scale(S,S);
+  const FONT = '"PingFang SC","Microsoft YaHei",sans-serif';
+  // 白底
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,W,H);
+  // 顶部品牌条
+  ctx.fillStyle = '#FE6C04'; ctx.fillRect(0,0,W,110);
+  const logo = document.querySelector('header .logo');
+  if(logo && logo.complete && logo.naturalWidth){
+    ctx.fillStyle = '#ffffff';
+    if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(34,25,60,60,14); ctx.fill(); }
+    else ctx.fillRect(34,25,60,60);
+    ctx.drawImage(logo, 38, 29, 52, 52);
+  }
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '800 38px ' + FONT; ctx.fillText('XT展会通', 112, 62);
+  ctx.font = '500 21px ' + FONT; ctx.fillText('展会全知道，获客一码通', 112, 92);
+  // 二维码（上）
+  const q = 430, qx = (W-q)/2, qy = 160;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(qrCv || qrImg, qx, qy, q, q);
+  ctx.imageSmoothingEnabled = true;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8a8f9c'; ctx.font = '500 24px ' + FONT;
+  ctx.fillText('客户扫码 · 直达注册页', W/2, qy+q+46);
+  // 分隔线
+  ctx.strokeStyle = '#FFE3D0'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(80, 700); ctx.lineTo(W-80, 700); ctx.stroke();
+  // 邀请码＋展会简称（下）
+  ctx.fillStyle = '#803500'; ctx.font = '600 26px ' + FONT;
+  ctx.fillText('邀请码', W/2, 756);
+  ctx.fillStyle = '#20242c'; ctx.font = '800 62px ' + FONT;
+  ctx.fillText(meta.code || '—', W/2, 830);
+  ctx.fillStyle = '#FE6C04'; ctx.font = '700 34px ' + FONT;
+  ctx.fillText(meta.short || meta.title, W/2, 900);
+  ctx.fillStyle = '#8a8f9c'; ctx.font = '400 23px ' + FONT;
+  ctx.fillText(meta.sub || '', W/2, 944);
+  // 页脚
+  ctx.fillStyle = '#bbbbbb'; ctx.font = '400 20px ' + FONT;
+  ctx.fillText('XTransfer · 让全球中小企业惠享金融服务', W/2, 1030);
+  return cv.toDataURL('image/png');
+}
+function downloadQr(){
+  const url = buildPosterDataURL();
+  if(!url) return;
+  const meta = curMeta || { code:'', short:curQrName };
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (meta.short || '注册二维码') + '-' + (meta.code || '') + '.png';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function copyLink(){
+  try{
+    await navigator.clipboard.writeText(curLink);
+    $('mCopy').textContent = '已复制 ✓';
+  }catch(e){
+    const t = document.createElement('textarea');
+    t.value = curLink; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove();
+    $('mCopy').textContent = '已复制 ✓';
+  }
+  setTimeout(()=> $('mCopy').textContent = '复制链接', 1500);
+}
+
+// ---------- 记录 ----------
+async function loadRecords(){
+  const code = $('recCode').value.trim();
+  if(!/^\d{3,32}$/.test(code)){
+    $('recStats').innerHTML = '<span style="color:var(--red)">邀请码为纯数字（3–32位），非员工工号，请核对</span>'; return;
+  }
+  rememberCode(code);
+  $('recBtn').disabled = true; $('recBtn').textContent = '查询中…';
+  try{
+    const r = await fetch('/api/records?code=' + encodeURIComponent(code));
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || '查询失败');
+    const recs = j.records;
+    $('recStats').innerHTML = '邀请码 <b>' + esc(code) + '</b> 共生成 <b>' + recs.length + '</b> 条专属链接';
+    if(!recs.length){
+      $('recList').innerHTML = '<div class="empty">这个码还没有生成记录，去展会看板生成第一条吧</div>'; return;
+    }
+    $('recList').innerHTML = recs.map(rc => {
+      const ev = EVENTS.find(e=>e.id===rc.event_id);
+      const when = ev ? dateLabel(ev) + ' · ' + [ev.city, ev.venue].filter(Boolean).join(' · ') : '';
+      const last = new Date(rc.last_generated_at).toLocaleString('zh-CN', { timeZone:'Asia/Shanghai', hour12:false });
+      return '<div class="rec">' +
+        '<h4>' + esc(rc.event_name) + '</h4>' +
+        '<div class="rmeta">' + esc(when) + '</div>' +
+        '<div class="rmeta">最近生成：' + esc(last) + ' · businessSource ' + esc(rc.business_source) + '</div>' +
+        '<div class="rlink">' + esc(rc.link) + '</div>' +
+        '<div class="rbtns">' +
+          '<button class="btn btn-primary" onclick=\'openQrOnly(' + JSON.stringify(rc).replace(/'/g, '&#39;') + ')\'>查看二维码</button>' +
+          '<button class="btn btn-ghost" onclick="copyText(\'' + esc(rc.link) + '\', this)">复制链接</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }catch(e){
+    $('recStats').innerHTML = '<span style="color:var(--red)">' + esc(e.message) + '</span>';
+  }finally{
+    $('recBtn').disabled = false; $('recBtn').textContent = '查询记录';
+  }
+}
+async function copyText(text, btn){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const t = document.createElement('textarea');
+    t.value = text; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove();
+  }
+  const old = btn.textContent; btn.textContent = '已复制 ✓';
+  setTimeout(()=> btn.textContent = old, 1500);
+}
+
+// ---------- 事件绑定 ----------
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  $('panel-' + t.dataset.tab).classList.add('active');
+  if(t.dataset.tab === 'records' && !$('recCode').value) $('recCode').value = savedCode();
+}));
+$('segView').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  $('segView').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); VIEW = b.dataset.v;
+  F.region = F.city = ''; F.intent = ''; F.month = '';
+  refreshRegionCity(); render();
+}));
+$('segScope').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  $('segScope').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); F.scope = b.dataset.v; F.region = F.city = '';
+  refreshRegionCity(); render();
+}));
+[['fRegion','region'],['fCity','city'],['fGrade','grade'],['fScale','scale'],['fMonth','month'],['fIntent','intent']].forEach(([id, key]) => {
+  $(id).addEventListener('change', () => {
+    F[key] = $(id).value;
+    if(key === 'region'){ F.city = ''; }
+    if(key === 'region') refreshRegionCity();
+    render();
+  });
+});
+$('fKw').addEventListener('input', () => { F.kw = $('fKw').value.trim(); render(); });
+$('fGen').addEventListener('change', () => { F.gen = $('fGen').checked; render(); });
+$('mGen').addEventListener('click', doGenerate);
+$('mCode').addEventListener('keydown', e => { if(e.key === 'Enter') doGenerate(); });
+$('mCopy').addEventListener('click', copyLink);
+$('mDown').addEventListener('click', downloadQr);
+$('mClose').addEventListener('click', () => $('mask').classList.remove('open'));
+$('mask').addEventListener('click', e => { if(e.target === $('mask')) $('mask').classList.remove('open'); });
+$('recBtn').addEventListener('click', loadRecords);
+$('recCode').addEventListener('keydown', e => { if(e.key === 'Enter') loadRecords(); });
+
+loadEvents();
+</script>
+</body>
+</html>
