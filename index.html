@@ -170,10 +170,6 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
         <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
         <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
       </select>
-      <select id="fIntent" style="display:none">
-        <option value="">参与意向</option>
-        <option>确认</option><option>推荐</option><option>待定</option>
-      </select>
       <input type="search" id="fKw" placeholder="搜索展会名 / 行业 / 城市…">
       <label class="chk"><input type="checkbox" id="fGen"> 仅看可生成</label>
     </div>
@@ -303,7 +299,7 @@ async function loadEvents(){
 
 // ---------- 筛选 ----------
 let VIEW = 'xt'; // xt=XT参展·近30天（默认）；all=全年外部展会清单
-const F = { scope:'', region:'', city:'', grade:'', scale:'', month:'', intent:'', kw:'', gen:false };
+const F = { scope:'', region:'', city:'', grade:'', scale:'', month:'', kw:'', gen:false };
 function monthOf(e){
   if(e.start_date) return Number(e.start_date.slice(5,7));
   const m = String(e.month||'').match(/\d{1,2}/);
@@ -342,7 +338,6 @@ function filtered(){
     if(F.grade && e.grade !== F.grade) return false;
     if(F.scale && !scaleMatch(e.exhibitor_count, F.scale)) return false;
     if(VIEW === 'all' && F.month && monthOf(e) !== Number(F.month)) return false;
-    if(VIEW === 'all' && F.intent && e.intent !== F.intent) return false;
     if(F.gen && !e.can_generate) return false;
     if(F.kw){
       const k = F.kw.toLowerCase();
@@ -379,7 +374,6 @@ function render(){
     $('viewNote').textContent = '2027 全年外部展会搜集（国内+海外），含未确认参展的评估场次；生成链接仍仅限确认参展且近30天窗口内的活动';
     $('stats').innerHTML = '全年共 <b>' + EVENTS.length + '</b> 场 · 筛选结果 <b>' + rows.length + '</b> 场';
   }
-  $('fIntent').style.display = VIEW === 'all' ? '' : 'none';
   $('fMonth').style.display = VIEW === 'all' ? '' : 'none';
   if(!rows.length){ $('list').innerHTML = '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">没有符合条件的展会，换个筛选试试</div>'; return; }
   $('list').innerHTML = rows.map(e => {
@@ -605,7 +599,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 $('segView').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
   $('segView').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); VIEW = b.dataset.v;
-  F.region = F.city = ''; F.intent = ''; F.month = '';
+  F.region = F.city = ''; F.month = '';
   refreshRegionCity(); render();
 }));
 $('segScope').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -613,7 +607,7 @@ $('segScope').querySelectorAll('button').forEach(b => b.addEventListener('click'
   b.classList.add('on'); F.scope = b.dataset.v; F.region = F.city = '';
   refreshRegionCity(); render();
 }));
-[['fRegion','region'],['fCity','city'],['fGrade','grade'],['fScale','scale'],['fMonth','month'],['fIntent','intent']].forEach(([id, key]) => {
+[['fRegion','region'],['fCity','city'],['fGrade','grade'],['fScale','scale'],['fMonth','month']].forEach(([id, key]) => {
   $(id).addEventListener('change', () => {
     F[key] = $(id).value;
     if(key === 'region'){ F.city = ''; }
