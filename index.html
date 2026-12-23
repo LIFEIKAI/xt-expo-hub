@@ -189,7 +189,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
 
   <footer>
     数据来源：2027全年外部展会搜集（评估版）· 每周更新<br>
-    生成规则：参与意向「确认」＋ 开展日在未来30天内或展期中 ＋ 已配置 source 码 · 邀请码一人一码，请妥善保管
+    生成规则：仅开放近期参展活动（开展日在近30天内或展期中）· 邀请码一人一码，请妥善保管
   </footer>
 </div>
 
@@ -229,7 +229,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   function elig(e,t,h){
     if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
     if(e.test_override) return {can:true,reason:null,label:'测试白名单'};
-    if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'参与意向未确认'};
+    if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
     if(!e.start_date||!e.end_date) return {can:false,reason:'no_date',label:'展期待公布'};
     if(e.start_date<=h&&e.end_date>=t) return {can:true,reason:null,label:''};
     return {can:false,reason:'out_of_window',label:'不在近30天生成窗口'};
