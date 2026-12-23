@@ -24,7 +24,9 @@
   "website": "http://cnpv.biz",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "70a48715dad3",
@@ -51,7 +53,9 @@
   "website": "https://www.wiexpo.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "99bcbea34c91",
@@ -78,7 +82,9 @@
   "website": "https://www.stonefair.org.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "4f99245a8c0a",
@@ -105,7 +111,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "790351dc4966",
@@ -132,7 +140,9 @@
   "website": "https://www.stationerytrade.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.8766,
+  "venue_lng": 121.6109
  },
  {
   "id": "10feaa479d0e",
@@ -159,7 +169,9 @@
   "website": "http://www.ywiampf.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.3158,
+  "venue_lng": 120.1085
  },
  {
   "id": "aca07731d930",
@@ -186,7 +198,9 @@
   "website": "https://spring.buddhafair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "814a8e9b3a43",
@@ -213,7 +227,9 @@
   "website": "https://www.cerambath.org",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.0133,
+  "venue_lng": 113.0799
  },
  {
   "id": "f97048213cca",
@@ -240,7 +256,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "dbb70e938354",
@@ -267,7 +285,9 @@
   "website": "https://www.uniceramics.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "1a72ef4a2aaf",
@@ -294,7 +314,9 @@
   "website": "https://cn-jif.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "23bb7d2c7ee5",
@@ -321,7 +343,9 @@
   "website": "https://nb.yishengexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.3158,
+  "venue_lng": 120.1085
  },
  {
   "id": "61bb99d78b1b",
@@ -348,7 +372,9 @@
   "website": "http://www.gesc-expo.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "2554ff7b8754",
@@ -375,7 +401,9 @@
   "website": "https://nb.yishengexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.8766,
+  "venue_lng": 121.6109
  },
  {
   "id": "a626e3515c37",
@@ -402,7 +430,9 @@
   "website": "http://www.yiwutoyexpo.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.3158,
+  "venue_lng": 120.1085
  },
  {
   "id": "63eaddb2b344",
@@ -429,7 +459,9 @@
   "website": "https://www.straitsfair.org.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "2b08ad3fcd50",
@@ -456,7 +488,9 @@
   "website": "https://www.zhanhui123.net/xiamen/5yuefen/14728.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "b00a68ff424d",
@@ -483,7 +517,9 @@
   "website": "http://www.ccpv.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e4ad2e0d2c23",
@@ -510,7 +546,9 @@
   "website": "http://www.siewg.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e56846bbee19",
@@ -537,7 +575,9 @@
   "website": "http://www.nb-tex.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.8766,
+  "venue_lng": 121.6109
  },
  {
   "id": "d5e352c24a1b",
@@ -564,7 +604,9 @@
   "website": "https://www.chinafife.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "c7fd72f5c0b8",
@@ -591,7 +633,9 @@
   "website": "https://www.gc-ningbo.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.8766,
+  "venue_lng": 121.6109
  },
  {
   "id": "956f52d8e872",
@@ -618,7 +662,9 @@
   "website": "http://m.gesc-expo.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "5c85c0ff8175",
@@ -645,7 +691,9 @@
   "website": "https://www.capafair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.8766,
+  "venue_lng": 121.6109
  },
  {
   "id": "6da38b26b856",
@@ -672,7 +720,9 @@
   "website": "http://www.lizfair.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.3158,
+  "venue_lng": 120.1085
  },
  {
   "id": "c138b4c05ceb",
@@ -699,7 +749,9 @@
   "website": "https://www.xm-tex.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "09ad2ba778de",
@@ -726,7 +778,9 @@
   "website": "http://wzexpo2.wzmodern.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e5dc5d309544",
@@ -753,7 +807,9 @@
   "website": "https://www.yiwufair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.3158,
+  "venue_lng": 120.1085
  },
  {
   "id": "65dc745c3b7f",
@@ -780,7 +836,9 @@
   "website": "https://www.cerambath.org",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "c21ae96bb004",
@@ -807,7 +865,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "2374d31f706e",
@@ -834,7 +894,9 @@
   "website": "https://hktoyfair.hktdc.com/",
   "source_code": "270111xgwjz",
   "test_override": true,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "d6a767d5ad0d",
@@ -864,7 +926,9 @@
   "co_names": [
    "SIGN CHINA 2027 国际广告标识展（深圳）",
    "Digital Printing China 2027 数字印刷展"
-  ]
+  ],
+  "venue_lat": 22.5335,
+  "venue_lng": 114.0547
  },
  {
   "id": "3cd95cd7d609",
@@ -891,7 +955,9 @@
   "website": "https://www.isle.org.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "8f061df53144",
@@ -918,7 +984,9 @@
   "website": "https://www.autoecosystems.com/zh-CN",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "3752cc4fbceb",
@@ -945,7 +1013,9 @@
   "website": "https://www.iteschina.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "e888252dfd32",
@@ -972,7 +1042,9 @@
   "website": "https://www.chwe.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.5335,
+  "venue_lng": 114.0547
  },
  {
   "id": "bd1b387b9884",
@@ -999,7 +1071,9 @@
   "website": "https://shenzhen-international-toy-and-hobby-fair.hk.messefrankfurt.com/shenzhen/zh-cn.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "a4ef75785644",
@@ -1026,7 +1100,9 @@
   "website": "https://www.citexpo.org/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.5335,
+  "venue_lng": 114.0547
  },
  {
   "id": "291ad337c1f4",
@@ -1053,7 +1129,9 @@
   "website": "https://www.chinaplasonline.com/CPS/idx/simp",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "d37a26943f27",
@@ -1080,7 +1158,9 @@
   "website": "https://hkelectronicsfairse.hktdc.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "c30f1a806d35",
@@ -1107,7 +1187,9 @@
   "website": "https://hklightingfairse.hktdc.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "37676e8a3c0c",
@@ -1134,7 +1216,9 @@
   "website": "https://apr.rxhuabo.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "d2dba58ed1a0",
@@ -1163,7 +1247,9 @@
   "test_override": false,
   "co_names": [
    "Fashion InStyle 香港时装节"
-  ]
+  ],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "6626b027f946",
@@ -1190,7 +1276,9 @@
   "website": "http://batteryexpo.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "d43530102e91",
@@ -1217,7 +1305,9 @@
   "website": "https://intertextile-shenzhen.hk.messefrankfurt.com/shenzhen/zh-cn.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.5335,
+  "venue_lng": 114.0547
  },
  {
   "id": "9bfe2256f594",
@@ -1244,7 +1334,9 @@
   "website": "https://www.ccbecexpo.com/shenzhenccbec",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "2cd21e70f7ca",
@@ -1271,7 +1363,9 @@
   "website": "https://formnext-asia.hk.messefrankfurt.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "96141d150b42",
@@ -1298,7 +1392,9 @@
   "website": "https://www.elexcon.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "8d83eb7b4123",
@@ -1325,7 +1421,9 @@
   "website": "https://www.cilf.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "e6b3b258b3bf",
@@ -1352,7 +1450,9 @@
   "website": "https://hkelectronicsfairae.hktdc.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "2b61ba9fe9b6",
@@ -1379,7 +1479,9 @@
   "website": "https://oct.chinagiftsfair.com/show.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "53073b18f57d",
@@ -1409,7 +1511,9 @@
   "co_names": [
    "C-TOUCH & DISPLAY SHENZHEN 2027 触控显示展",
    "FILM & TAPE EXPO 2027 功能薄膜与胶带展"
-  ]
+  ],
+  "venue_lat": 22.7008,
+  "venue_lng": 113.769
  },
  {
   "id": "03c8bb71ff20",
@@ -1436,7 +1540,9 @@
   "website": "https://hklightingfairae.hktdc.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "66471a6cb086",
@@ -1463,7 +1569,9 @@
   "website": "https://hkopticalfair.hktdc.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "6b6163488009",
@@ -1490,7 +1598,9 @@
   "website": "https://www.cosmoprof-asia.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.2834,
+  "venue_lng": 114.1731
  },
  {
   "id": "e20183718481",
@@ -1517,7 +1627,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "0cb5f1695184",
@@ -1544,7 +1656,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "024768f78c44",
@@ -1571,7 +1685,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "f324da4d900d",
@@ -1598,7 +1714,9 @@
   "website": "https://intertextile-shanghai-apparel-fabrics-spring.hk.messefrankfurt.com/shanghai/zh-cn.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "fe4c230e198e",
@@ -1625,7 +1743,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "ef40b264a147",
@@ -1652,7 +1772,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "398161bb24fd",
@@ -1679,7 +1801,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "8b7aa3ab2418",
@@ -1706,7 +1830,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "504568688429",
@@ -1733,7 +1859,9 @@
   "website": "https://www.productronicachina.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "543956f701a9",
@@ -1760,7 +1888,9 @@
   "website": "https://www.productronicachina.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "a39c44773a46",
@@ -1787,7 +1917,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "f7709055999a",
@@ -1814,7 +1946,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "252ba9f6918b",
@@ -1841,7 +1975,9 @@
   "website": "http://jnxxq.jinan.gov.cn/col/col122860/art/2026/art_0b0cb8452f7f440d8bb5305173f2364b.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e022f4af99c5",
@@ -1868,7 +2004,9 @@
   "website": "https://www.mm-sh.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "72516363f734",
@@ -1897,7 +2035,9 @@
   "test_override": false,
   "co_names": [
    "第112届中国国际劳动保护用品交易会"
-  ]
+  ],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "84363687882b",
@@ -1924,7 +2064,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "b0a12ce2a735",
@@ -1951,7 +2093,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "1ddd0a0d0d7b",
@@ -1978,7 +2122,9 @@
   "website": "http://gxq.qingdao.gov.cn/xxgq_113/zwzx_113/gxdt_113/202605/t20260514_10593184.shtml",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "7848255c56db",
@@ -2005,7 +2151,9 @@
   "website": "https://pv.snec.org.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "c180b1fd231c",
@@ -2032,7 +2180,9 @@
   "website": "http://www.yh-expo.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "7296f0c47602",
@@ -2059,7 +2209,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "511e906c244f",
@@ -2086,7 +2238,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "47326efa43c2",
@@ -2113,7 +2267,9 @@
   "website": "http://www.qingdao.gov.cn/ywdt/zwyw/202606/t20260612_10632951.shtml",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "6d424c55e347",
@@ -2140,7 +2296,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "feb5524d14c8",
@@ -2167,7 +2325,9 @@
   "website": "https://www.dmcexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "0c45e1e36777",
@@ -2194,7 +2354,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "0329ea0761c5",
@@ -2221,7 +2383,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "b0e63d16b13b",
@@ -2248,7 +2412,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "663bd86325e9",
@@ -2275,7 +2441,9 @@
   "website": "http://bofcom.qingdao.gov.cn/zwgk_59/bmdt_59/202609/t20260908_10724546.shtml",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "232123eb60ab",
@@ -2302,7 +2470,9 @@
   "website": "http://www.leda.gov.cn/info/21577/149369.htm",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "dac9319522c7",
@@ -2329,7 +2499,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "dd53463e3fc6",
@@ -2356,7 +2528,9 @@
   "website": "https://www.cisma.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "169737c46891",
@@ -2383,7 +2557,9 @@
   "website": "https://www.weihai.gov.cn/art/2026/9/16/art_165796_1613.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e1aa488445ff",
@@ -2410,7 +2586,9 @@
   "website": "https://www.ciif-expo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "df7bff07d5c5",
@@ -2437,7 +2615,9 @@
   "website": "https://www.linyi.gov.cn/info/9315/494889.htm",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "b543db1a7318",
@@ -2464,7 +2644,9 @@
   "website": "https://www.rubbertech-expo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "7d0702ca4b5b",
@@ -2491,7 +2673,9 @@
   "website": "https://www.hardwareshow-china.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "d5af922332b9",
@@ -2518,7 +2702,9 @@
   "website": "https://www.cihs.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "23f0c996d5a7",
@@ -2545,7 +2731,9 @@
   "website": "http://www.jsbicycle.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.9951,
+  "venue_lng": 118.7107
  },
  {
   "id": "42a921d65cfb",
@@ -2572,7 +2760,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "68488643c711",
@@ -2599,7 +2789,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "bc4a20e3da7f",
@@ -2626,7 +2818,9 @@
   "website": "https://www.marintecchina.com/fair/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "58ec0c2b3f17",
@@ -2653,7 +2847,9 @@
   "website": "http://www.cso-expo.com（访问不稳定",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "25c556b62a07",
@@ -2680,7 +2876,9 @@
   "website": "https://www.shanghaitex.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.1916,
+  "venue_lng": 121.2974
  },
  {
   "id": "8a92430889ff",
@@ -2707,7 +2905,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 31.2124,
+  "venue_lng": 121.5638
  },
  {
   "id": "50dfbbb17107",
@@ -2734,7 +2934,9 @@
   "website": "https://gz.jbh-china.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "0a4fa68c6450",
@@ -2761,7 +2963,9 @@
   "website": "http://gzgfz.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "cc812ce22f4b",
@@ -2788,7 +2992,9 @@
   "website": "https://aag.messefrankfurt.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.0999,
+  "venue_lng": 113.3609
  },
  {
   "id": "5781c5c67120",
@@ -2815,7 +3021,9 @@
   "website": "https://www.cibe.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "10dfc9f6941e",
@@ -2842,7 +3050,9 @@
   "website": "https://www.cantonfair.org.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "b54ee31cf839",
@@ -2869,7 +3079,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.0999,
+  "venue_lng": 113.3609
  },
  {
   "id": "01064acbdeaf",
@@ -2896,7 +3108,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "27c27436d0f6",
@@ -2923,7 +3137,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 34.7736,
+  "venue_lng": 113.7228
  },
  {
   "id": "4bb997c15e99",
@@ -2950,7 +3166,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 34.7736,
+  "venue_lng": 113.7228
  },
  {
   "id": "1a2c16b53b61",
@@ -2977,7 +3195,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e5993eb636b7",
@@ -3004,7 +3224,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 34.7736,
+  "venue_lng": 113.7228
  },
  {
   "id": "f5a690271502",
@@ -3031,7 +3253,9 @@
   "website": "http://www.qipeihui.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 34.7736,
+  "venue_lng": 113.7228
  },
  {
   "id": "c6790f803fe4",
@@ -3058,7 +3282,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "9f4ba0f8fcd0",
@@ -3085,7 +3311,9 @@
   "website": "https://china.ciaaf.net",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "81caba1325dc",
@@ -3112,7 +3340,9 @@
   "website": "https://www.caefair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "d3e0ee78f4cd",
@@ -3139,7 +3369,9 @@
   "website": "http://gilf.gzlightingfair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.6128,
+  "venue_lng": 113.2047
  },
  {
   "id": "42798dc0f85d",
@@ -3166,7 +3398,9 @@
   "website": "https://www.gzlightingfair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.6128,
+  "venue_lng": 113.2047
  },
  {
   "id": "52757f217655",
@@ -3193,7 +3427,9 @@
   "website": "http://gilf.gzlightingfair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.6128,
+  "venue_lng": 113.2047
  },
  {
   "id": "645dd96dad31",
@@ -3220,7 +3456,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.7216,
+  "venue_lng": 106.538
  },
  {
   "id": "6036aef5de44",
@@ -3247,7 +3485,9 @@
   "website": "http://www.mopeihui.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.7216,
+  "venue_lng": 106.538
  },
  {
   "id": "2aa6d279b283",
@@ -3274,7 +3514,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.7216,
+  "venue_lng": 106.538
  },
  {
   "id": "105e8bc60820",
@@ -3301,7 +3543,9 @@
   "website": "http://www.lijiaexpo.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.7216,
+  "venue_lng": 106.538
  },
  {
   "id": "a337ff323abe",
@@ -3328,7 +3572,9 @@
   "website": "https://www.cimamotor.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.7216,
+  "venue_lng": 106.538
  },
  {
   "id": "3f51bd0aa7c9",
@@ -3355,7 +3601,9 @@
   "website": "https://www.hyfairs.com/case/19/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 29.7216,
+  "venue_lng": 106.538
  },
  {
   "id": "e82a537bcafb",
@@ -3382,7 +3630,9 @@
   "website": "https://www.cd-cbd.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "a1d4c89983e2",
@@ -3409,7 +3659,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "6ea3849c265f",
@@ -3436,7 +3688,9 @@
   "website": "https://www.cdiif.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "5ba6ad921444",
@@ -3463,7 +3717,9 @@
   "website": "https://capas.messefrankfurt.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "17a0cc18790f",
@@ -3490,7 +3746,9 @@
   "website": "https://www.gde3f.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "995e6eae5c01",
@@ -3517,7 +3775,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "1f5990a50c7e",
@@ -3544,7 +3804,9 @@
   "website": "https://www.printchina.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "a582d718f7df",
@@ -3571,7 +3833,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "6cc77843ed78",
@@ -3598,7 +3862,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "919dd78f2fa6",
@@ -3625,7 +3891,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "2f354051a284",
@@ -3652,7 +3920,9 @@
   "website": "http://www.cwme-wiif.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "6be5cf67dbe9",
@@ -3679,7 +3949,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.4125,
+  "venue_lng": 116.8367
  },
  {
   "id": "ad2940bb3598",
@@ -3706,7 +3978,9 @@
   "website": "https://www.citf.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.4125,
+  "venue_lng": 116.8367
  },
  {
   "id": "ca6a91ea4e4a",
@@ -3733,7 +4007,9 @@
   "website": "https://www.caite.org.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 28.1464,
+  "venue_lng": 113.0747
  },
  {
   "id": "5084588229ed",
@@ -3760,7 +4036,9 @@
   "website": "http://swt.hunan.gov.cn/hnswt/mt/202606/t20260617_749728954093760.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "48e93d4f594f",
@@ -3787,7 +4065,9 @@
   "website": "http://swt.hunan.gov.cn/hnswt/mt/202609/t20260907_785946135254855808.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "e4ab736c9517",
@@ -3814,7 +4094,9 @@
   "website": "https://ehn.hnccpit.org/news/Y21zcG86NTUx",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 28.2424,
+  "venue_lng": 112.9732
  },
  {
   "id": "933eea823497",
@@ -3841,7 +4123,9 @@
   "website": "https://www.caexpo.org/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 22.8117,
+  "venue_lng": 108.3763
  },
  {
   "id": "9f8291581617",
@@ -3868,7 +4152,9 @@
   "website": "https://www.tianjincie.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 39.026,
+  "venue_lng": 117.379
  },
  {
   "id": "db10fdd9fc30",
@@ -3895,7 +4181,9 @@
   "website": "https://www.ppzhan.com/exhibition/detail/3983.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "be3cbf723ead",
@@ -3922,7 +4210,9 @@
   "website": "https://norbicycle.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 39.026,
+  "venue_lng": 117.379
  },
  {
   "id": "1f9bdb432373",
@@ -3949,7 +4239,9 @@
   "website": "https://www.expoinchina.com/zh/exhibitions/metal-china-and-diecasting-china-and-nonferrous-china-4r7uvyhrdwu6",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 39.026,
+  "venue_lng": 117.379
  },
  {
   "id": "94025195b3a5",
@@ -3976,7 +4268,9 @@
   "website": "http://tisie.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 39.026,
+  "venue_lng": 117.379
  },
  {
   "id": "8eb5c72271a7",
@@ -4003,7 +4297,9 @@
   "website": "https://www.expocme.cn/zh/tj",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 39.026,
+  "venue_lng": 117.379
  },
  {
   "id": "44cfdacd7ae4",
@@ -4030,7 +4326,9 @@
   "website": "https://www.camf.com.cn/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 39.026,
+  "venue_lng": 117.379
  },
  {
   "id": "ed91af3b0504",
@@ -4057,7 +4355,9 @@
   "website": "https://www.chfexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "dbf715ba23b2",
@@ -4084,7 +4384,9 @@
   "website": "https://www.autoshow.org.cn/index.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "d3fb4a63d8cf",
@@ -4111,7 +4413,9 @@
   "website": "https://www.cimtshow.com/234/list.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "153d0f2bbbc1",
@@ -4138,7 +4442,9 @@
   "website": "http://www.e-bices.org/NewsDetail.aspx?Type=3268DC1293E6B55E703B8ED6CC4502DA&ParentId=6A590BD731B9A0D9",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "cf800f0eff21",
@@ -4167,7 +4473,9 @@
   "test_override": true,
   "co_names": [
    "2027广州（国际）演艺设备、智能声光产品技术展览会（GETshow）"
-  ]
+  ],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "02e3ac6a5d30",
@@ -4194,7 +4502,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.0999,
+  "venue_lng": 113.3609
  },
  {
   "id": "626844bc1b9a",
@@ -4221,7 +4531,9 @@
   "website": "https://www.printingsouthchina.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "72078aeefae5",
@@ -4248,7 +4560,9 @@
   "website": "https://www.cibe.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "d5c493a85a02",
@@ -4275,7 +4589,9 @@
   "website": "https://www.cifm.fairwindow.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "bfb66d1ceb5f",
@@ -4302,7 +4618,9 @@
   "website": "http://www.ieaefair.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.0999,
+  "venue_lng": 113.3609
  },
  {
   "id": "aaad5307b30e",
@@ -4329,7 +4647,9 @@
   "website": "https://www.cantonfair.org.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "3d34292cef09",
@@ -4356,7 +4676,9 @@
   "website": "https://www.hotelex.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "eeab2a41d283",
@@ -4383,7 +4705,9 @@
   "website": null,
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "c3bafc4e0e79",
@@ -4410,7 +4734,9 @@
   "website": "https://www.itcpe.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.0999,
+  "venue_lng": 113.3609
  },
  {
   "id": "2db86d8950d3",
@@ -4437,7 +4763,9 @@
   "website": "https://www.prolightsound-guangzhou.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "f408ab8006d5",
@@ -4464,7 +4792,9 @@
   "website": "https://gile.gymf.com.cn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "7e5f17f74846",
@@ -4491,7 +4821,9 @@
   "website": "https://www.gzccef.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "3d6e95a1fcfd",
@@ -4518,7 +4850,9 @@
   "website": "https://www.cismef.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 23.1035,
+  "venue_lng": 113.3567
  },
  {
   "id": "dcbd2b84c3cb",
@@ -4545,7 +4879,9 @@
   "website": "https://intermoda.com.mx/en",
   "source_code": "270119mxgfzz",
   "test_override": true,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 20.6529,
+  "venue_lng": -103.3918
  },
  {
   "id": "451e16f61fff",
@@ -4572,7 +4908,9 @@
   "website": "https://expomuebleinternacional.com.mx/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 20.6529,
+  "venue_lng": -103.3918
  },
  {
   "id": "a44e42b5c406",
@@ -4599,7 +4937,9 @@
   "website": "https://sapica.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 21.1127,
+  "venue_lng": -101.6553
  },
  {
   "id": "247562f0a6af",
@@ -4626,7 +4966,9 @@
   "website": "https://www.expoantad.com.mx/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 20.6529,
+  "venue_lng": -103.3918
  },
  {
   "id": "1c66474ac01e",
@@ -4653,7 +4995,9 @@
   "website": "https://oceansfairs.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 32.3933,
+  "venue_lng": -117.0796
  },
  {
   "id": "9428eed7388c",
@@ -4680,7 +5024,9 @@
   "website": "https://www.ebio.mx/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 20.6529,
+  "venue_lng": -103.3918
  },
  {
   "id": "2ad409be4de4",
@@ -4707,7 +5053,9 @@
   "website": "https://www.expopackguadalajara.com.mx/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 20.6529,
+  "venue_lng": -103.3918
  },
  {
   "id": "142ec76055b5",
@@ -4734,7 +5082,9 @@
   "website": "https://electronicshome.mx/en/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 19.4402,
+  "venue_lng": -99.2241
  },
  {
   "id": "b1363b9e9d6a",
@@ -4761,7 +5111,9 @@
   "website": "https://www.abastur.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 19.4402,
+  "venue_lng": -99.2241
  },
  {
   "id": "2b88eb527531",
@@ -4788,7 +5140,9 @@
   "website": "https://www.homelifexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 19.4402,
+  "venue_lng": -99.2241
  },
  {
   "id": "1b3f597af1bf",
@@ -4815,7 +5169,9 @@
   "website": "https://www.expoferretera.com.mx/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 20.6529,
+  "venue_lng": -103.3918
  },
  {
   "id": "a210fa32baf8",
@@ -4842,7 +5198,9 @@
   "website": "https://www.expocihac.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 19.4402,
+  "venue_lng": -99.2241
  },
  {
   "id": "9d53c75ca96e",
@@ -4869,7 +5227,9 @@
   "website": "https://expojoya.com.mx/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 19.3947,
+  "venue_lng": -99.1739
  },
  {
   "id": "28dd79199b24",
@@ -4896,7 +5256,9 @@
   "website": "https://www.expobeautyshow.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 19.4402,
+  "venue_lng": -99.2241
  },
  {
   "id": "3c8e3bc78754",
@@ -4923,7 +5285,9 @@
   "website": "https://www.inspiramais.com.br/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.5114,
+  "venue_lng": -46.6126
  },
  {
   "id": "42232aa02f75",
@@ -4950,7 +5314,9 @@
   "website": "https://fenim.com.br/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -29.3684,
+  "venue_lng": -50.8817
  },
  {
   "id": "b732d3d820d2",
@@ -4977,7 +5343,9 @@
   "website": "https://www.abup.com.br/en/abupshow_anhembi/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.5164,
+  "venue_lng": -46.6361
  },
  {
   "id": "c46a8532f770",
@@ -5004,7 +5372,9 @@
   "website": "https://www.abcasa.org.br/abcasa-fair",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.5114,
+  "venue_lng": -46.6126
  },
  {
   "id": "57e35774e2b0",
@@ -5031,7 +5401,9 @@
   "website": "https://www.plasticobrasil.com.br",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "d22e56477ada",
@@ -5058,7 +5430,9 @@
   "website": "https://www.feicon.com.br/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "6e5a2dc8d076",
@@ -5085,7 +5459,9 @@
   "website": "https://www.automecfeira.com.br/en-us.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "952f878edb46",
@@ -5112,7 +5488,9 @@
   "website": "https://www.expomafe.com.br",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "9e9571e39822",
@@ -5139,7 +5517,9 @@
   "website": "https://apasshow.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.5114,
+  "venue_lng": -46.6126
  },
  {
   "id": "9639d1456af5",
@@ -5166,7 +5546,9 @@
   "website": "https://www.hospitalar.com",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "d39b73da513a",
@@ -5195,7 +5577,9 @@
   "test_override": false,
   "co_names": [
    "巴西圣保罗消费电子及家电展"
-  ]
+  ],
+  "venue_lat": -23.5164,
+  "venue_lng": -46.6361
  },
  {
   "id": "050f382782eb",
@@ -5222,7 +5606,9 @@
   "website": "https://www.homeshowbrazil.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.5164,
+  "venue_lng": -46.6361
  },
  {
   "id": "3c4a0c268678",
@@ -5249,7 +5635,9 @@
   "website": "https://www.fiee.com.br/en-us.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "507c1af47443",
@@ -5276,7 +5664,9 @@
   "website": "https://www.homelifexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -23.6445,
+  "venue_lng": -46.6295
  },
  {
   "id": "74b2468be2f1",
@@ -5303,7 +5693,9 @@
   "website": "https://www.theinspiredhomeshow.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 41.8519,
+  "venue_lng": -87.6161
  },
  {
   "id": "e727000a8001",
@@ -5330,7 +5722,9 @@
   "website": "https://www.npe.org/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 28.4272,
+  "venue_lng": -81.4639
  },
  {
   "id": "8aa59bb04e91",
@@ -5357,7 +5751,9 @@
   "website": "https://iaapa.org/expos-and-events/iaapa-expo",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 28.4272,
+  "venue_lng": -81.4639
  },
  {
   "id": "338ad6aa58b2",
@@ -5384,7 +5780,9 @@
   "website": "https://www.fespaafrica.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -26.0017,
+  "venue_lng": 28.1297
  },
  {
   "id": "3b28311e6511",
@@ -5411,7 +5809,9 @@
   "website": "https://www.homelifexpo.com/en/expo/southafrica11",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -26.0017,
+  "venue_lng": 28.1297
  },
  {
   "id": "0e129d80c645",
@@ -5438,7 +5838,9 @@
   "website": "https://www.sarcda.co.za/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -26.0017,
+  "venue_lng": 28.1297
  },
  {
   "id": "d9ea6984e0f9",
@@ -5465,7 +5867,9 @@
   "website": "https://www.decorex.co.za/joburg/en-gb.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -26.1061,
+  "venue_lng": 28.0533
  },
  {
   "id": "27ef03d7b096",
@@ -5492,7 +5896,9 @@
   "website": "https://www.big5constructsouthafrica.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -26.0017,
+  "venue_lng": 28.1297
  },
  {
   "id": "f58d1ab57ef2",
@@ -5519,7 +5925,9 @@
   "website": "https://allfashionsourcing.za.messefrankfurt.com/capetown/en.html",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -33.9175,
+  "venue_lng": 18.4291
  },
  {
   "id": "96a787258ef7",
@@ -5546,7 +5954,9 @@
   "website": "https://www.terrapinn.com/exhibition/solar-storage-live-africa/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -26.0017,
+  "venue_lng": 28.1297
  },
  {
   "id": "dc77977666ff",
@@ -5573,7 +5983,9 @@
   "website": "https://nigeriaminingweek.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 9.0644,
+  "venue_lng": 7.4846
  },
  {
   "id": "b8e4a68699af",
@@ -5600,7 +6012,9 @@
   "website": "https://www.iatf.africa/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "31f629ab1cc8",
@@ -5627,7 +6041,9 @@
   "website": "https://www.powerelecnigeria.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 6.4231,
+  "venue_lng": 3.4453
  },
  {
   "id": "f1ae074e5e29",
@@ -5654,7 +6070,9 @@
   "website": "https://www.agrofood-nigeria.com/for-visitors/visitor-information/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 6.4231,
+  "venue_lng": 3.4453
  },
  {
   "id": "3aca88597b26",
@@ -5681,7 +6099,9 @@
   "website": "https://www.westafricainfrastructureexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 6.4231,
+  "venue_lng": 3.4453
  },
  {
   "id": "352fbdd0a714",
@@ -5708,7 +6128,9 @@
   "website": "https://www.westafricaautomotive.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 6.4231,
+  "venue_lng": 3.4453
  },
  {
   "id": "6a5bbb8d13f7",
@@ -5735,7 +6157,9 @@
   "website": "https://www.nogenergyweek.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 9.0438,
+  "venue_lng": 7.4919
  },
  {
   "id": "caac6118761b",
@@ -5762,7 +6186,9 @@
   "website": "https://www.propakwestafrica.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 6.4231,
+  "venue_lng": 3.4453
  },
  {
   "id": "450fcda2f4c9",
@@ -5789,7 +6215,9 @@
   "website": "https://www.big5constructnigeria.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 6.4231,
+  "venue_lng": 3.4453
  },
  {
   "id": "60b8be6c32e3",
@@ -5816,7 +6244,9 @@
   "website": "https://www.meorient.com/global-exhibition/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -6.1464,
+  "venue_lng": 106.8457
  },
  {
   "id": "8f56bfc69625",
@@ -5843,7 +6273,9 @@
   "website": "https://www.homelifexpo.com/en",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -6.1464,
+  "venue_lng": 106.8457
  },
  {
   "id": "1cec39f49d07",
@@ -5870,7 +6302,9 @@
   "website": "https://www.propakindonesia.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": -6.1464,
+  "venue_lng": 106.8457
  },
  {
   "id": "7fb5e25779e0",
@@ -5899,7 +6333,9 @@
   "test_override": false,
   "co_names": [
    "印度尼西亚国际礼品及家庭用品展"
-  ]
+  ],
+  "venue_lat": -6.1464,
+  "venue_lng": 106.8457
  },
  {
   "id": "5b691ebd6f53",
@@ -5926,7 +6362,9 @@
   "website": "https://interzum-jakarta.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": null,
+  "venue_lng": null
  },
  {
   "id": "854409224dbe",
@@ -5953,7 +6391,9 @@
   "website": "https://gitexasia.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 1.2824,
+  "venue_lng": 103.8584
  },
  {
   "id": "9baaa27606a3",
@@ -5980,7 +6420,9 @@
   "website": "https://vifaexpo.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 11.0582,
+  "venue_lng": 106.688
  },
  {
   "id": "e0acab9276c5",
@@ -6007,7 +6449,9 @@
   "website": "https://sgntex.com/en/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 10.7312,
+  "venue_lng": 106.7215
  },
  {
   "id": "7aaf6b61848a",
@@ -6034,7 +6478,9 @@
   "website": "https://www.globalsources.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 10.7312,
+  "venue_lng": 106.7215
  },
  {
   "id": "d21adf0ee9d3",
@@ -6061,7 +6507,9 @@
   "website": "https://www.toprepute.com.hk/shoes-and-leather-vietnam/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 10.7312,
+  "venue_lng": 106.7215
  },
  {
   "id": "c2b1180309ba",
@@ -6088,7 +6536,9 @@
   "website": "https://vietbuildexhibition.com.vn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 10.8559,
+  "venue_lng": 106.628
  },
  {
   "id": "7d57cc239dbf",
@@ -6115,7 +6565,9 @@
   "website": "http://hardwaretools.com.vn",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 10.7312,
+  "venue_lng": 106.7215
  },
  {
   "id": "dab53c1088db",
@@ -6142,7 +6594,9 @@
   "website": "https://miff.com.my/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 3.1781,
+  "venue_lng": 101.6686
  },
  {
   "id": "aa6236f8dbd0",
@@ -6169,7 +6623,9 @@
   "website": "https://archidex.com.my/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 3.1781,
+  "venue_lng": 101.6686
  },
  {
   "id": "3ee6f7958e73",
@@ -6196,7 +6652,9 @@
   "website": "https://www.sialfooddrinksmalaysia.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 3.1781,
+  "venue_lng": 101.6686
  },
  {
   "id": "4fafd471b3d5",
@@ -6223,7 +6681,9 @@
   "website": "https://kaizer.com.my/apparel-textile-exhibition-malaysia/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 3.1781,
+  "venue_lng": 101.6686
  },
  {
   "id": "c6013a81022e",
@@ -6250,7 +6710,9 @@
   "website": "https://www.esievent.my/mibs-2026",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 3.1531,
+  "venue_lng": 101.7126
  },
  {
   "id": "b20e95d43a41",
@@ -6277,7 +6739,9 @@
   "website": "https://www.plmainternational.com/events/world-private-label-international-trade-show",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 52.3413,
+  "venue_lng": 4.8899
  },
  {
   "id": "a4dc06ee87df",
@@ -6304,7 +6768,9 @@
   "website": "https://www.hannovermesse.de/en/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 52.3269,
+  "venue_lng": 9.8092
  },
  {
   "id": "4af6935b7f1c",
@@ -6331,6 +6797,8 @@
   "website": "https://www.ifa-berlin.com/",
   "source_code": null,
   "test_override": false,
-  "co_names": []
+  "co_names": [],
+  "venue_lat": 52.5034,
+  "venue_lng": 13.274
  }
 ]
