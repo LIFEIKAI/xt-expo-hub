@@ -231,6 +231,9 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const addDays = (iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
   const minusWD = (iso,n)=>{ let d=new Date(iso+'T00:00:00Z'); let left=n; while(left>0){ d=new Date(d.getTime()-86400000); const w=d.getUTCDay(); if(w!==0&&w!==6) left--; } return d.toISOString().slice(0,10); };
   const POST_DAYS=14, PRE_WD=7;
+  const GEO_LIMIT=3000;
+  const havM=(la1,lo1,la2,lo2)=>{const R=6371000,r=Math.PI/180,dLa=(la2-la1)*r,dLo=(lo2-lo1)*r;const a=Math.sin(dLa/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(a)));};
+  const logAttempt=(rec)=>{try{const k='xt_geo_attempts';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push(Object.assign({ts:new Date().toISOString()},rec));localStorage.setItem(k,JSON.stringify(arr.slice(-200)));}catch(e){}};
   function elig(e,t){
     if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
     if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
@@ -260,10 +263,20 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
       if(!ev) return resp(false,{error:'活动不存在'});
       const t=today(); const g=elig(ev,t);
       if(!g.can) return resp(false,{error:'该活动当前不可生成：'+g.label});
+      const geo=b.geo||{}; const device=geo.device==='mobile'?'mobile':'pc';
+      let glat=null,glng=null,gdist=null;
+      if(typeof geo.lat==='number'&&typeof geo.lng==='number'){ glat=geo.lat; glng=geo.lng;
+        if(typeof ev.venue_lat==='number'&&typeof ev.venue_lng==='number') gdist=havM(glat,glng,ev.venue_lat,ev.venue_lng); }
+      const att={promo_code:code,event_id:id,device,lat:glat,lng:glng,distance_m:gdist,accuracy_m:geo.accuracy_m||null};
+      if(device==='mobile'){
+        if(glat===null){ logAttempt(Object.assign(att,{reason:'deny_or_fail'})); return resp(false,{error:'需授权定位且距展馆 3km 内才能生成，请到场并允许定位'}); }
+        if(gdist===null){ logAttempt(Object.assign(att,{reason:'no_venue_coord'})); return resp(false,{error:'该展馆坐标待补，暂无法校验位置'}); }
+        if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 3km 范围，请到场后生成'}); }
+      } else { logAttempt(Object.assign(att,{reason:glat===null?'pc_no_fix':'pc_trace'})); }
       const link='https://www.xtransfer.cn/register?businessSource='+encodeURIComponent(ev.source_code)+'&code='+encodeURIComponent(code);
       const rs=recs(); const now=new Date().toISOString();
       const ex=rs.find(r=>r.promo_code===code&&r.event_id===id);
-      if(ex){ex.last_generated_at=now;ex.link=link;} else rs.push({id:rs.length+1,promo_code:code,event_id:id,event_name:ev.name,business_source:ev.source_code,link,created_at:now,last_generated_at:now});
+      if(ex){ex.last_generated_at=now;ex.link=link;ex.geo_lat=glat;ex.geo_lng=glng;ex.geo_distance_m=gdist;ex.geo_device=device;} else rs.push({id:rs.length+1,promo_code:code,event_id:id,event_name:ev.name,business_source:ev.source_code,link,created_at:now,last_generated_at:now,geo_lat:glat,geo_lng:glng,geo_distance_m:gdist,geo_device:device});
       saveRecs(rs);
       return resp(true,{link,code,event:{id:ev.id,name:ev.name,date_text:ev.date_text,start_date:ev.start_date,end_date:ev.end_date,city:ev.city,venue:ev.venue,source_code:ev.source_code}});
     }
