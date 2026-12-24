@@ -249,6 +249,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
     if(u.indexOf('/api/events')===0 || u.indexOf('api/events')===0){
       const evs = await events(); const t=today(), h=addDays(t,30);
       const out = evs.map(e=>{const g=elig(e,t);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label,gen_start:g.gen_start||null,gen_end:g.gen_end||null});});
+      out.sort((a,b)=>(a.start_date||'9999-99-99')<(b.start_date||'9999-99-99')?-1:((a.start_date||'9999-99-99')>(b.start_date||'9999-99-99')?1:(a.name<b.name?-1:1)));
       return resp(true,{today:t,horizon:h,lookback:addDays(t,-POST_DAYS),window_days:30,events:out});
     }
     if(u.indexOf('/api/generate')===0){
