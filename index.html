@@ -79,6 +79,7 @@ header .logo{width:56px;height:56px;border-radius:14px;flex:none}
 .detail div{margin:3px 0}
 .detail a{color:var(--blue);word-break:break-all}
 .more{font-size:12px;color:var(--blue);cursor:pointer;margin-top:6px;display:inline-block}
+.ended-bar{display:flex;justify-content:space-between;align-items:center;background:var(--brand-tint);border:1px solid var(--peach);color:var(--blue-dark);border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:700;font-size:14px;cursor:pointer}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:40px;text-align:center;color:var(--muted)}
 /* modal */
 .mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;align-items:center;justify-content:center;padding:16px}
@@ -208,6 +209,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
       </div>
     </div>
     <div class="err" id="mErr" style="display:none"></div>
+    <div class="hint" id="mGeo" style="display:none;color:var(--muted)"></div>
     <div id="mResult" style="display:none">
       <div class="linkbox" id="mLink"></div>
       <div class="row">
@@ -229,7 +231,6 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const addDays = (iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
   function elig(e,t,h){
     if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
-    if(e.test_override) return {can:true,reason:null,label:'测试白名单'};
     if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
     if(!e.start_date||!e.end_date) return {can:false,reason:'no_date',label:'展期待公布'};
     if(e.start_date<=h&&e.end_date>=t) return {can:true,reason:null,label:''};
@@ -271,7 +272,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
 })();
 </script>
 <script>
-let EVENTS = [], TODAY = '', HORIZON = '';
+let EVENTS = [], TODAY = '', HORIZON = '', LOOKBACK = '', GEO_LIMIT = 3000;
 let curEvent = null, curLink = '', curQrName = '', curMeta = null;
 function shortName(e){
   let s = e.approval_name || e.name || '';
@@ -291,7 +292,7 @@ async function loadEvents(){
     const r = await fetch('/api/events');
     const j = await r.json();
     if(!r.ok) throw new Error(j.error || '加载失败');
-    EVENTS = j.events; TODAY = j.today; HORIZON = j.horizon;
+    EVENTS = j.events; TODAY = j.today; HORIZON = j.horizon; LOOKBACK = j.lookback || j.today; GEO_LIMIT = j.geo_limit_m || 3000;
     buildFilterOptions(); render();
   }catch(e){
     $('list').innerHTML = '<div class="empty">数据加载失败：' + esc(e.message) + '<br><br><button class="btn btn-ghost" onclick="loadEvents()">重试</button></div>';
@@ -312,10 +313,10 @@ function fillSelect(sel, values, placeholder){
   sel.innerHTML = '<option value="">' + placeholder + '</option>' + values.map(v=>'<option>'+esc(v)+'</option>').join('');
   if(values.includes(cur)) sel.value = cur;
 }
-// 视图基础集：XT参展视图＝意向确认＋开展日在今天→今天+30天窗口内（含正在展期）；测试白名单场常驻
+// 视图基础集：XT参展视图＝确认＋开展日在未来30天内（含展期中）＋闭展不超过14天（底部折叠区）
 function baseRows(){
   if(VIEW === 'all') return EVENTS;
-  return EVENTS.filter(e => e.test_override || (e.intent === '确认' && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= TODAY));
+  return EVENTS.filter(e => e.intent === '确认' && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= LOOKBACK);
 }
 function buildFilterOptions(){ refreshRegionCity(); }
 function refreshRegionCity(){
@@ -364,32 +365,49 @@ function statusChip(e){
   if(e.start_date <= HORIZON) return '<span class="badge b-推荐">临近开展</span>';
   return '';
 }
+function fmtMD(iso){ return iso ? iso.slice(5).replace('-','.') : ''; }
 function render(){
   const rows = filtered();
-  const base = baseRows();
-  const genCount = EVENTS.filter(e=>e.can_generate).length;
   if(VIEW === 'xt'){
-    $('viewNote').textContent = '只显示 XT 确认参展、且开展日在 ' + TODAY + ' → ' + HORIZON + '（未来30天）内的展会，含正在展期；看全部请切「2027全年外部展会清单」';
-    $('stats').innerHTML = '窗口内 XT 参展 <b>' + base.length + '</b> 场 · 其中可生成 <b>' + base.filter(e=>e.can_generate).length + '</b> 场 · 筛选结果 <b>' + rows.length + '</b> 场';
+    $('viewNote').textContent = 'XT 确认参展、开展日在未来30天内（含展期中）；生成通道＝开展前7个工作日～闭展后14天；底部可展开"前两周已结束·仍可申请"';
+    const main = rows.filter(e=>e.end_date >= TODAY);
+    const ended = rows.filter(e=>e.end_date < TODAY);
+    $('stats').innerHTML = '近30天 XT 参展 <b>' + main.length + '</b> 场 · 通道开放 <b>' + rows.filter(e=>e.can_generate).length + '</b> 场 · 前两周已结束仍可申请 <b>' + ended.length + '</b> 场';
+    let html = main.length ? main.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">近30天暂无确认参展活动</div>';
+    html += '<div class="ended-bar" onclick="toggleEnded()"><span>📁 前两周已结束 · 仍可申请链接（' + ended.length + '）</span><span id="endedCaret">▾</span></div>' +
+            '<div id="endedList" style="display:none">' + (ended.length ? ended.map(cardHTML).join('') : '<div class="empty">近两周暂无已结束活动</div>') + '</div>';
+    $('list').innerHTML = html;
   }else{
-    $('viewNote').textContent = '2027 全年外部展会搜集（国内+海外），含未确认参展的评估场次；生成链接仍仅限确认参展且近30天窗口内的活动';
+    $('viewNote').textContent = '2027 全年外部展会搜集（国内+海外），含未确认参展的评估场次；生成通道＝确认参展＋开展前7个工作日～闭展后14天';
     $('stats').innerHTML = '全年共 <b>' + EVENTS.length + '</b> 场 · 筛选结果 <b>' + rows.length + '</b> 场';
+    $('list').innerHTML = rows.length ? rows.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">没有符合条件的展会，换个筛选试试</div>';
   }
   $('fMonth').style.display = VIEW === 'all' ? '' : 'none';
-  if(!rows.length){ $('list').innerHTML = '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">没有符合条件的展会，换个筛选试试</div>'; return; }
-  $('list').innerHTML = rows.map(e => {
+}
+function toggleEnded(){
+  const l = $('endedList'); const open = l.style.display !== 'none';
+  l.style.display = open ? 'none' : 'block';
+  $('endedCaret').textContent = open ? '▾' : '▴';
+}
+function cardHTML(e){
     const g = e.grade ? '<span class="badge b-grade-' + esc(e.grade) + '">' + esc(e.grade) + '级</span>' : '';
     const scope = '<span class="badge ' + (e.scope==='domestic'?'b-domestic':'b-overseas') + '">' + (e.scope==='domestic'?'国内':'海外') + '</span>';
-    const test = e.test_override ? '<span class="badge b-test">测试场</span>' : '';
     const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
-    const btn = e.can_generate
-      ? '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>'
-      : '<div><button class="btn" disabled>不可生成</button><div class="block-label">' + esc(e.block_label) + '</div></div>';
+    let btn;
+    if(e.can_generate){
+      btn = '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>' + (e.end_date < TODAY ? '<div class="block-label">申请截止 ' + fmtMD(e.gen_end) + '</div>' : '');
+    }else if(e.block_reason === 'too_early'){
+      btn = '<div><button class="btn" disabled>未开放</button><div class="block-label">开放日 ' + fmtMD(e.gen_start) + '（开展前7个工作日）</div></div>';
+    }else if(e.block_reason === 'too_late'){
+      btn = '<div><button class="btn" disabled>已关闭</button><div class="block-label">闭展14天后通道关闭</div></div>';
+    }else{
+      btn = '<div><button class="btn" disabled>不可生成</button><div class="block-label">' + esc(e.block_label) + '</div></div>';
+    }
     const scale = e.exhibitor_count != null ? '<span>展商 <b>' + e.exhibitor_count + '</b> 家</span>' : (e.exhibitor_raw ? '<span>展商 <b>' + esc(e.exhibitor_raw) + '</b></span>' : '');
     return '<div class="card">' +
       '<div class="top"><div style="flex:1">' +
         '<h3>' + esc(e.name) + '</h3>' +
-        '<div class="badges">' + g + scope + statusChip(e) + test + co + '</div>' +
+        '<div class="badges">' + g + scope + statusChip(e) + co + '</div>' +
         '<div class="meta"><span>📅 <b>' + esc(dateLabel(e)) + '</b></span><span>📍 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '</span><span>🏛 ' + esc(e.venue || '展馆待定') + '</span>' + scale + '</div>' +
         '<span class="more" onclick="toggleDetail(\'' + e.id + '\', this)">展开详情 ▾</span>' +
         '<div class="detail" id="d-' + e.id + '">' +
@@ -403,7 +421,6 @@ function render(){
         '</div>' +
       '</div><div>' + btn + '</div></div>' +
     '</div>';
-  }).join('');
 }
 function toggleDetail(id, el){
   const d = $('d-' + id);
@@ -419,6 +436,7 @@ function openGen(id){
   $('mSub').textContent = dateLabel(curEvent) + ' · ' + [curEvent.city, curEvent.venue].filter(Boolean).join(' · ');
   $('mCode').value = savedCode();
   $('mErr').style.display = 'none';
+  setGeoLine('');
   $('mResult').style.display = 'none';
   $('mInputArea').style.display = 'block';
   $('mask').classList.add('open');
@@ -433,6 +451,7 @@ function openQrOnly(rec){
   $('mSub').textContent = '邀请码 ' + rec.promo_code + ' · businessSource ' + rec.business_source;
   $('mInputArea').style.display = 'none';
   $('mErr').style.display = 'none';
+  setGeoLine('');
   showResult(rec.link, false);
   $('mask').classList.add('open');
 }
@@ -444,15 +463,60 @@ function showResult(link, saved){
   const box = $('mQr'); box.innerHTML = '';
   new QRCode(box, { text: link, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
 }
+// ---------- 定位 ----------
+function deviceType(){ return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? 'mobile' : 'pc'; }
+function getPos(timeout){
+  return new Promise((resolve, reject) => {
+    if(!navigator.geolocation) return reject(new Error('no geolocation'));
+    navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout, maximumAge: 60000 });
+  });
+}
+function haversineM(lat1, lng1, lat2, lng2){
+  const R = 6371000, rad = Math.PI/180;
+  const dLat = (lat2-lat1)*rad, dLng = (lng2-lng1)*rad;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLng/2)**2;
+  return Math.round(2*R*Math.asin(Math.sqrt(a)));
+}
+function setGeoLine(text){ const el = $('mGeo'); el.textContent = text; el.style.display = text ? 'block' : 'none'; }
+
 async function doGenerate(){
   const code = $('mCode').value.trim();
   if(!/^\d{3,32}$/.test(code)){
     $('mErr').textContent = '邀请码为纯数字（3–32位），非员工工号，请核对后重试'; $('mErr').style.display = 'block'; return;
   }
   $('mErr').style.display = 'none';
-  $('mGen').disabled = true; $('mGen').textContent = '生成中…';
+  const device = deviceType();
+  const isTest = !!curEvent.test_override;
+  $('mGen').disabled = true; $('mGen').textContent = '定位中…';
+  const geo = { device };
   try{
-    const r = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ code, event_id: curEvent.id }) });
+    const pos = await getPos(device === 'mobile' ? 8000 : 5000);
+    geo.lat = pos.coords.latitude; geo.lng = pos.coords.longitude;
+    if(curEvent.venue_lat != null && curEvent.venue_lng != null){
+      const d = haversineM(geo.lat, geo.lng, curEvent.venue_lat, curEvent.venue_lng);
+      geo.distance_m = d;
+      if(device === 'mobile' && !isTest && d > GEO_LIMIT){
+        $('mErr').textContent = '距展馆 ' + (d/1000).toFixed(1) + 'km，超出 3km 范围，请到场后生成';
+        $('mErr').style.display = 'block';
+        $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
+        return;
+      }
+      setGeoLine((device === 'mobile' ? '定位✓ 距展馆 ' : 'PC留痕 距展馆 ') + (d/1000).toFixed(1) + 'km');
+    } else {
+      setGeoLine(device === 'mobile' ? '定位✓（展馆坐标待补）' : 'PC留痕（展馆坐标待补）');
+    }
+  }catch(e){
+    if(device === 'mobile' && !isTest){
+      $('mErr').textContent = '手机端需授权定位、且距展馆 3km 内才能生成';
+      $('mErr').style.display = 'block';
+      $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
+      return;
+    }
+    setGeoLine('PC未获取定位，仅留痕');
+  }
+  $('mGen').textContent = '生成中…';
+  try{
+    const r = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ code, event_id: curEvent.id, geo }) });
     const j = await r.json();
     if(!r.ok) throw new Error(j.error || '生成失败');
     rememberCode(code);
@@ -555,7 +619,8 @@ async function loadRecords(){
       return '<div class="rec">' +
         '<h4>' + esc(rc.event_name) + '</h4>' +
         '<div class="rmeta">' + esc(when) + '</div>' +
-        '<div class="rmeta">最近生成：' + esc(last) + ' · businessSource ' + esc(rc.business_source) + '</div>' +
+        '<div class="rmeta">最近生成：' + esc(last) + ' · businessSource ' + esc(rc.business_source) +
+          (rc.geo_device ? ' · ' + (rc.geo_device==='mobile'?'手机':'PC') + (rc.geo_distance_m!=null ? (rc.geo_device==='mobile'?'现场':'留痕') + (rc.geo_distance_m/1000).toFixed(1) + 'km' : '无定位') : '') + '</div>' +
         '<div class="rlink">' + esc(rc.link) + '</div>' +
         '<div class="rbtns">' +
           '<button class="btn btn-primary" onclick=\'openQrOnly(' + JSON.stringify(rc).replace(/'/g, '&#39;') + ')\'>查看二维码</button>' +
