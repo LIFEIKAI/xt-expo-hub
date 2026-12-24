@@ -229,12 +229,16 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   let cache = null;
   const today = () => new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
   const addDays = (iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
-  function elig(e,t,h){
+  const minusWD = (iso,n)=>{ let d=new Date(iso+'T00:00:00Z'); let left=n; while(left>0){ d=new Date(d.getTime()-86400000); const w=d.getUTCDay(); if(w!==0&&w!==6) left--; } return d.toISOString().slice(0,10); };
+  const POST_DAYS=14, PRE_WD=7;
+  function elig(e,t){
     if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
     if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
     if(!e.start_date||!e.end_date) return {can:false,reason:'no_date',label:'展期待公布'};
-    if(e.start_date<=h&&e.end_date>=t) return {can:true,reason:null,label:''};
-    return {can:false,reason:'out_of_window',label:'不在近30天生成窗口'};
+    const gs=minusWD(e.start_date,PRE_WD), ge=addDays(e.end_date,POST_DAYS);
+    if(t<gs) return {can:false,reason:'too_early',label:'开展前7个工作日开放生成',gen_start:gs,gen_end:ge};
+    if(t>ge) return {can:false,reason:'too_late',label:'闭展14天后停止生成',gen_start:gs,gen_end:ge};
+    return {can:true,reason:null,label:'',gen_start:gs,gen_end:ge};
   }
   const resp = (ok,obj)=>({ok, json:async()=>obj});
   const recs = ()=>{ try{return JSON.parse(localStorage.getItem('xt_expo_records')||'[]');}catch(e){return [];} };
@@ -244,8 +248,8 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
     const u = String(url);
     if(u.indexOf('/api/events')===0 || u.indexOf('api/events')===0){
       const evs = await events(); const t=today(), h=addDays(t,30);
-      const out = evs.map(e=>{const g=elig(e,t,h);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label});});
-      return resp(true,{today:t,horizon:h,window_days:30,events:out});
+      const out = evs.map(e=>{const g=elig(e,t);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label,gen_start:g.gen_start||null,gen_end:g.gen_end||null});});
+      return resp(true,{today:t,horizon:h,lookback:addDays(t,-POST_DAYS),window_days:30,events:out});
     }
     if(u.indexOf('/api/generate')===0){
       const b = JSON.parse(opts.body||'{}');
@@ -253,7 +257,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
       if(!/^\d{3,32}$/.test(code)) return resp(false,{error:'邀请码为纯数字（3–32位），非员工工号，请核对后重试'});
       const evs = await events(); const ev = evs.find(e=>e.id===id);
       if(!ev) return resp(false,{error:'活动不存在'});
-      const t=today(), h=addDays(t,30); const g=elig(ev,t,h);
+      const t=today(); const g=elig(ev,t);
       if(!g.can) return resp(false,{error:'该活动当前不可生成：'+g.label});
       const link='https://www.xtransfer.cn/register?businessSource='+encodeURIComponent(ev.source_code)+'&code='+encodeURIComponent(code);
       const rs=recs(); const now=new Date().toISOString();
