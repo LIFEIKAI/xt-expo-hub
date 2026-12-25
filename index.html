@@ -722,7 +722,7 @@ loadEvents();
 (function(){
   const V={lat:23.1009,lng:113.3622};
   window.__MOCK_POS__=null; window.__MOCK_DENY__=false;
-  window.setMock=function(dLat,label){ window.__MOCK_DENY__=false; window.__MOCK_POS__={latitude:V.lat+dLat,longitude:V.lng,accuracy:15}; document.getElementById('mockState').textContent='当前：模拟 '+label; };
+  window.setMock=function(dLat,label){ const c=(window.curEvent&&typeof curEvent.venue_lat==='number')?{lat:curEvent.venue_lat,lng:curEvent.venue_lng}:V; window.__MOCK_DENY__=false; window.__MOCK_POS__={latitude:c.lat+dLat,longitude:c.lng,accuracy:15}; document.getElementById('mockState').textContent='当前：模拟 '+label+'（'+(curEvent?curEvent.city:'广州')+'）'; };
   window.setDeny=function(){ window.__MOCK_DENY__=true; window.__MOCK_POS__=null; document.getElementById('mockState').textContent='当前：模拟拒授权'; };
   window.clearMock=function(){ window.__MOCK_DENY__=false; window.__MOCK_POS__=null; document.getElementById('mockState').textContent='当前：真实GPS'; };
   const realGetPos=window.getPos;
