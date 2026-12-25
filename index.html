@@ -249,7 +249,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const resp = (ok,obj)=>({ok, json:async()=>obj});
   const recs = ()=>{ try{return JSON.parse(localStorage.getItem('xt_expo_records')||'[]');}catch(e){return [];} };
   const saveRecs = r=>{ try{localStorage.setItem('xt_expo_records', JSON.stringify(r));}catch(e){} };
-  async function events(){ if(!cache){ const r = await origFetch('events.json'); cache = await r.json(); } return cache; }
+  async function events(){ if(!cache){ const r = await origFetch('events.json'); cache = (await r.json()).filter(e=>e.scope==='domestic'); } return cache; }
   window.fetch = async (url, opts={}) => {
     const u = String(url);
     if(u.indexOf('/api/events')===0 || u.indexOf('api/events')===0){
