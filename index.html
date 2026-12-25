@@ -270,9 +270,11 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
         if(typeof ev.venue_lat==='number'&&typeof ev.venue_lng==='number') gdist=havM(glat,glng,ev.venue_lat,ev.venue_lng); }
       const att={promo_code:code,event_id:id,device,lat:glat,lng:glng,distance_m:gdist,accuracy_m:geo.accuracy_m||null};
       if(device==='mobile'){
-        if(glat===null){ logAttempt(Object.assign(att,{reason:'deny_or_fail'})); return resp(false,{error:'需授权定位且距展馆 3km 内才能生成，请到场并允许定位'}); }
-        if(gdist===null){ logAttempt(Object.assign(att,{reason:'no_venue_coord'})); return resp(false,{error:'该展馆坐标待补，暂无法校验位置'}); }
-        if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 3km 范围，请到场后生成'}); }
+        if(glat===null){ logAttempt(Object.assign(att,{reason:'deny_or_fail'})); return resp(false,{error:'需授权定位后才能生成，请允许定位'}); }
+        if(ev.scope!=='overseas'){
+          if(gdist===null){ logAttempt(Object.assign(att,{reason:'no_venue_coord'})); return resp(false,{error:'该展馆坐标待补，暂无法校验位置'}); }
+          if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 3km 范围，请到场后生成'}); }
+        }
       } else { logAttempt(Object.assign(att,{reason:glat===null?'pc_no_fix':'pc_trace'})); }
       const link='https://www.xtransfer.cn/register?businessSource='+encodeURIComponent(ev.source_code)+'&code='+encodeURIComponent(code);
       const rs=recs(); const now=new Date().toISOString();
@@ -514,7 +516,7 @@ async function doGenerate(){
     if(curEvent.venue_lat != null && curEvent.venue_lng != null){
       const d = haversineM(geo.lat, geo.lng, curEvent.venue_lat, curEvent.venue_lng);
       geo.distance_m = d;
-      if(device === 'mobile' && !isTest && d > GEO_LIMIT){
+      if(device === 'mobile' && !isTest && curEvent.scope !== 'overseas' && d > GEO_LIMIT){
         $('mErr').textContent = '距展馆 ' + (d/1000).toFixed(1) + 'km，超出 3km 范围，请到场后生成';
         $('mErr').style.display = 'block';
         $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
