@@ -703,5 +703,38 @@ $('recCode').addEventListener('keydown', e => { if(e.key === 'Enter') loadRecord
 
 loadEvents();
 </script>
+
+<!-- ===== 测试通道专用脚手架（正式包剥离）===== -->
+<div id="testBanner" style="background:#803500;color:#fff;text-align:center;font-size:12px;padding:6px 10px;font-weight:600">测试通道 · 含测试事件与模拟定位 · 非正式版本</div>
+<div id="mockPanel" style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #FE6C04;padding:10px 12px;z-index:99;font-size:12px">
+  <b style="color:#803500">模拟定位（测试用）</b> <span id="mockState" style="color:#8a8f9c">当前：真实GPS</span>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+    <button class="btn btn-ghost btn-sm" onclick="setMock(0.0027,'馆内0.3km')">馆内0.3km</button>
+    <button class="btn btn-ghost btn-sm" onclick="setMock(0.0261,'边缘2.9km')">边缘2.9km</button>
+    <button class="btn btn-ghost btn-sm" onclick="setMock(0.0279,'超界3.1km')">超界3.1km</button>
+    <button class="btn btn-ghost btn-sm" onclick="setMock(0.072,'市区8km')">市区8km</button>
+    <button class="btn btn-ghost btn-sm" onclick="setDeny()">拒授权</button>
+    <button class="btn btn-primary btn-sm" onclick="clearMock()">真实GPS</button>
+  </div>
+</div>
+<script>
+(function(){
+  const V={lat:23.1009,lng:113.3622};
+  window.__MOCK_POS__=null; window.__MOCK_DENY__=false;
+  window.setMock=function(dLat,label){ window.__MOCK_DENY__=false; window.__MOCK_POS__={latitude:V.lat+dLat,longitude:V.lng,accuracy:15}; document.getElementById('mockState').textContent='当前：模拟 '+label; };
+  window.setDeny=function(){ window.__MOCK_DENY__=true; window.__MOCK_POS__=null; document.getElementById('mockState').textContent='当前：模拟拒授权'; };
+  window.clearMock=function(){ window.__MOCK_DENY__=false; window.__MOCK_POS__=null; document.getElementById('mockState').textContent='当前：真实GPS'; };
+  const realGetPos=window.getPos;
+  window.getPos=function(timeout){
+    if(window.__MOCK_DENY__) return Promise.reject(new Error('mock deny'));
+    if(window.__MOCK_POS__) return Promise.resolve({coords:window.__MOCK_POS__});
+    return realGetPos(timeout);
+  };
+  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
+  const addD=(iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
+  const testEv={id:'TEST-GZ',scope:'domestic',name:'【测试】广交会展馆·定位闸门验证',intent:'确认',grade:'S',region1:'广东',city:'广州',venue:'广交会展馆',venue_lat:V.lat,venue_lng:V.lng,exhibitor_count:32000,start_date:today,end_date:addD(today,3),date_text:'测试窗口',source_code:'TESTGZ01',can_generate:true,block_reason:null,block_label:'',gen_start:addD(today,-7),gen_end:addD(today,17),co_names:[]};
+  const wait=setInterval(()=>{ if(window.EVENTS && EVENTS.length){ clearInterval(wait); if(!EVENTS.find(e=>e.id==='TEST-GZ')){ EVENTS.unshift(testEv); render(); } } },200);
+})();
+</script>
 </body>
 </html>
