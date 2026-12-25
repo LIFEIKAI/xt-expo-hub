@@ -73,6 +73,7 @@ header .logo{width:56px;height:56px;border-radius:14px;flex:none}
 .btn-primary:active{background:var(--blue-dark)}
 .btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
 .btn[disabled]{background:var(--gray-bg);color:var(--muted);cursor:not-allowed}
+.cond{font-size:11px;color:#803500;background:#FFF7F2;border:1px solid #FFE3D0;border-radius:6px;padding:3px 8px;display:inline-block;margin-top:6px;text-align:left}
 .block-label{font-size:12px;color:var(--muted);margin-top:5px;text-align:right}
 .detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .detail.open{display:block}
@@ -201,6 +202,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
     <button class="close" id="mClose">×</button>
     <h3 id="mTitle"></h3>
     <div class="msub" id="mSub"></div>
+    <div class="cond" id="mCond" style="margin:0 0 10px"></div>
     <div id="mInputArea">
       <label>你的邀请码 <span class="warn">（邀请码为纯数字，非员工工号，勿填错！）</span></label>
       <input id="mCode" placeholder="输入你的专属邀请码" maxlength="32">
@@ -391,7 +393,7 @@ function fmtMD(iso){ return iso ? iso.slice(5).replace('-','.') : ''; }
 function render(){
   const rows = filtered();
   if(VIEW === 'xt'){
-    $('viewNote').textContent = 'XT 确认参展、开展日在未来30天内（含展期中）；生成通道＝开展前7个工作日～闭展后14天；底部可展开"前两周已结束·仍可申请"';
+    $('viewNote').textContent = 'XT 确认参展、开展日在未来30天内（含展期中）；生成通道＝开展前7个工作日～闭展后14天；生成需手机端＋授权定位＋展馆2km内；底部可展开"前两周已结束·仍可申请"';
     const main = rows.filter(e=>e.end_date >= TODAY);
     const ended = rows.filter(e=>e.end_date < TODAY);
     $('stats').innerHTML = '近30天 XT 参展 <b>' + main.length + '</b> 场 · 通道开放 <b>' + rows.filter(e=>e.can_generate).length + '</b> 场 · 前两周已结束仍可申请 <b>' + ended.length + '</b> 场';
@@ -417,7 +419,7 @@ function cardHTML(e){
     const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
     const test = e.test_override ? '<span class="badge b-test">【测试场】</span>' : '';
     let btn;
-    if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成，请用手机打开</div></div>'; }
+    if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成</div><div class="cond">📍 且需授权定位·距展馆≤2km'+(e.scope==='overseas'?'（海外仅要求授权）':'')+'</div></div>'; }
     else if(e.can_generate){
       btn = '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>' + (e.end_date < TODAY ? '<div class="block-label">申请截止 ' + fmtMD(e.gen_end) + '</div>' : '');
     }else if(e.block_reason === 'too_early'){
@@ -443,7 +445,7 @@ function cardHTML(e){
           (e.source_code ? '<div>businessSource：' + esc(e.source_code) + '</div>' : '') +
           '<div>官网：' + (e.website ? '<a href="' + esc(e.website) + '" target="_blank" rel="noopener">' + esc(e.website) + '</a>' : '暂未收录') + '</div>' +
         '</div>' +
-      '</div><div>' + btn + '</div></div>' +
+      '</div><div>' + btn + (deviceType()==='pc'?'':'<div class="cond">📍 '+(e.scope==='overseas'?'需授权定位（海外不判距离）':'需授权定位·距展馆≤2km')+'</div>') + '</div></div>' +
     '</div>';
 }
 function toggleDetail(id, el){
@@ -458,6 +460,7 @@ function openGen(id){
   if(!curEvent) return;
   $('mTitle').textContent = curEvent.name;
   $('mSub').textContent = dateLabel(curEvent) + ' · ' + [curEvent.city, curEvent.venue].filter(Boolean).join(' · ');
+  $('mCond').textContent = deviceType()==='pc' ? '📍 链接和二维码仅可在手机端生成，且需授权定位·距展馆≤2km' : (curEvent.scope==='overseas' ? '📍 生成条件：授权定位（海外不判距离）' : '📍 生成条件：授权定位·距展馆≤2km');
   $('mCode').value = savedCode();
   $('mErr').style.display = 'none';
   setGeoLine('');
