@@ -316,7 +316,7 @@
   "end_date": "2027-02-27",
   "website": "https://www.dpes.cn",
   "source_code": "270224gzggz",
-  "test_override": false,
+  "test_override": true,
   "co_names": [
    "2027广州（国际）演艺设备、智能声光产品技术展览会（GETshow）"
   ],
