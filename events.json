@@ -26,7 +26,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "dcbd2b84c3cb",
@@ -55,7 +56,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 20.6529,
-  "venue_lng": -103.3918
+  "venue_lng": -103.3918,
+  "venue_confidence": "high"
  },
  {
   "id": "3c8e3bc78754",
@@ -84,7 +86,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.5114,
-  "venue_lng": -46.6126
+  "venue_lng": -46.6126,
+  "venue_confidence": "high"
  },
  {
   "id": "92ad68a4cec7",
@@ -113,7 +116,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 24.9631,
-  "venue_lng": 118.4226
+  "venue_lng": 118.4226,
+  "venue_confidence": "high"
  },
  {
   "id": "b732d3d820d2",
@@ -142,7 +146,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.5164,
-  "venue_lng": -46.6361
+  "venue_lng": -46.6361,
+  "venue_confidence": "high"
  },
  {
   "id": "c46a8532f770",
@@ -171,7 +176,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.5114,
-  "venue_lng": -46.6126
+  "venue_lng": -46.6126,
+  "venue_confidence": "high"
  },
  {
   "id": "31f629ab1cc8",
@@ -200,7 +206,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 6.4231,
-  "venue_lng": 3.4453
+  "venue_lng": 3.4453,
+  "venue_confidence": "high"
  },
  {
   "id": "451e16f61fff",
@@ -229,7 +236,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 20.6529,
-  "venue_lng": -103.3918
+  "venue_lng": -103.3918,
+  "venue_confidence": "high"
  },
  {
   "id": "d6a767d5ad0d",
@@ -261,7 +269,8 @@
    "Digital Printing China 2027 数字印刷展"
   ],
   "venue_lat": 22.5335,
-  "venue_lng": 114.0547
+  "venue_lng": 114.0547,
+  "venue_confidence": "high"
  },
  {
   "id": "01064acbdeaf",
@@ -290,7 +299,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.4957,
-  "venue_lng": 113.9119
+  "venue_lng": 113.9119,
+  "venue_confidence": "high"
  },
  {
   "id": "cf800f0eff21",
@@ -321,7 +331,8 @@
    "2027广州（国际）演艺设备、智能声光产品技术展览会（GETshow）"
   ],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "ed91af3b0504",
@@ -350,7 +361,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 40.0689,
-  "venue_lng": 116.5431
+  "venue_lng": 116.5431,
+  "venue_confidence": "high"
  },
  {
   "id": "9baaa27606a3",
@@ -379,7 +391,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 11.0582,
-  "venue_lng": 106.688
+  "venue_lng": 106.688,
+  "venue_confidence": "high"
  },
  {
   "id": "e20183718481",
@@ -408,7 +421,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "dab53c1088db",
@@ -437,7 +451,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 3.1781,
-  "venue_lng": 101.6686
+  "venue_lng": 101.6686,
+  "venue_confidence": "high"
  },
  {
   "id": "a44e42b5c406",
@@ -466,7 +481,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 21.1127,
-  "venue_lng": -101.6553
+  "venue_lng": -101.6553,
+  "venue_confidence": "high"
  },
  {
   "id": "024768f78c44",
@@ -495,7 +511,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 36.8371,
-  "venue_lng": 117.1104
+  "venue_lng": 117.1104,
+  "venue_confidence": "high"
  },
  {
   "id": "3cd95cd7d609",
@@ -524,7 +541,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "02e3ac6a5d30",
@@ -553,7 +571,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.0999,
-  "venue_lng": 113.3609
+  "venue_lng": 113.3609,
+  "venue_confidence": "high"
  },
  {
   "id": "f324da4d900d",
@@ -582,7 +601,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "27c27436d0f6",
@@ -611,7 +631,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.7732,
-  "venue_lng": 113.7244
+  "venue_lng": 113.7244,
+  "venue_confidence": "high"
  },
  {
   "id": "626844bc1b9a",
@@ -640,7 +661,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "81caba1325dc",
@@ -669,7 +691,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7252,
-  "venue_lng": 113.3226
+  "venue_lng": 113.3226,
+  "venue_confidence": "high"
  },
  {
   "id": "70a48715dad3",
@@ -698,7 +721,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.0194,
-  "venue_lng": 120.7148
+  "venue_lng": 120.7148,
+  "venue_confidence": "high"
  },
  {
   "id": "74b2468be2f1",
@@ -727,7 +751,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 41.8519,
-  "venue_lng": -87.6161
+  "venue_lng": -87.6161,
+  "venue_confidence": "high"
  },
  {
   "id": "fe4c230e198e",
@@ -756,7 +781,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "9f8291581617",
@@ -785,7 +811,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "72078aeefae5",
@@ -814,7 +841,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "ef40b264a147",
@@ -843,7 +871,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.4803,
-  "venue_lng": 120.3184
+  "venue_lng": 120.3184,
+  "venue_confidence": "high"
  },
  {
   "id": "398161bb24fd",
@@ -871,8 +900,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 31.7532,
+  "venue_lng": 117.2959,
+  "venue_confidence": "high"
  },
  {
   "id": "8f061df53144",
@@ -901,7 +931,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "57e35774e2b0",
@@ -930,7 +961,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "f1ae074e5e29",
@@ -959,7 +991,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 6.4231,
-  "venue_lng": 3.4453
+  "venue_lng": 3.4453,
+  "venue_confidence": "high"
  },
  {
   "id": "99bcbea34c91",
@@ -988,7 +1021,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 24.4705,
-  "venue_lng": 118.1794
+  "venue_lng": 118.1794,
+  "venue_confidence": "high"
  },
  {
   "id": "17a0cc18790f",
@@ -1017,7 +1051,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9031,
-  "venue_lng": 113.6522
+  "venue_lng": 113.6522,
+  "venue_confidence": "high"
  },
  {
   "id": "96a787258ef7",
@@ -1046,7 +1081,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -26.0017,
-  "venue_lng": 28.1297
+  "venue_lng": 28.1297,
+  "venue_confidence": "high"
  },
  {
   "id": "4bb997c15e99",
@@ -1075,7 +1111,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.7732,
-  "venue_lng": 113.7244
+  "venue_lng": 113.7244,
+  "venue_confidence": "high"
  },
  {
   "id": "0cb5f1695184",
@@ -1104,7 +1141,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 32.395,
-  "venue_lng": 119.3718
+  "venue_lng": 119.3718,
+  "venue_confidence": "high"
  },
  {
   "id": "1a2c16b53b61",
@@ -1133,7 +1171,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.7494,
-  "venue_lng": 113.7002
+  "venue_lng": 113.7002,
+  "venue_confidence": "high"
  },
  {
   "id": "d3e0ee78f4cd",
@@ -1162,7 +1201,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.6128,
-  "venue_lng": 113.2047
+  "venue_lng": 113.2047,
+  "venue_confidence": "high"
  },
  {
   "id": "6be5cf67dbe9",
@@ -1191,7 +1231,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.4125,
-  "venue_lng": 116.8367
+  "venue_lng": 116.8367,
+  "venue_confidence": "high"
  },
  {
   "id": "8b7aa3ab2418",
@@ -1220,7 +1261,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.3252,
-  "venue_lng": 120.7044
+  "venue_lng": 120.7044,
+  "venue_confidence": "high"
  },
  {
   "id": "db10fdd9fc30",
@@ -1249,7 +1291,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 39.0395,
-  "venue_lng": 117.2078
+  "venue_lng": 117.2078,
+  "venue_confidence": "high"
  },
  {
   "id": "504568688429",
@@ -1277,8 +1320,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 34.2057,
+  "venue_lng": 117.284,
+  "venue_confidence": "medium"
  },
  {
   "id": "4f99245a8c0a",
@@ -1307,7 +1351,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9543,
-  "venue_lng": 113.1619
+  "venue_lng": 113.1619,
+  "venue_confidence": "high"
  },
  {
   "id": "543956f701a9",
@@ -1336,7 +1381,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "3752cc4fbceb",
@@ -1365,7 +1411,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "790351dc4966",
@@ -1394,7 +1441,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.8766,
-  "venue_lng": 121.6109
+  "venue_lng": 121.6109,
+  "venue_confidence": "high"
  },
  {
   "id": "645dd96dad31",
@@ -1423,7 +1471,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.7216,
-  "venue_lng": 106.538
+  "venue_lng": 106.538,
+  "venue_confidence": "high"
  },
  {
   "id": "995e6eae5c01",
@@ -1452,7 +1501,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9031,
-  "venue_lng": 113.6522
+  "venue_lng": 113.6522,
+  "venue_confidence": "high"
  },
  {
   "id": "be3cbf723ead",
@@ -1481,7 +1531,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "dbf715ba23b2",
@@ -1510,7 +1561,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 40.0742,
-  "venue_lng": 116.5441
+  "venue_lng": 116.5441,
+  "venue_confidence": "high"
  },
  {
   "id": "d5c493a85a02",
@@ -1539,7 +1591,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "6cc77843ed78",
@@ -1568,7 +1621,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.5065,
-  "venue_lng": 114.2428
+  "venue_lng": 114.2428,
+  "venue_confidence": "high"
  },
  {
   "id": "10feaa479d0e",
@@ -1597,7 +1651,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.3158,
-  "venue_lng": 120.1085
+  "venue_lng": 120.1085,
+  "venue_confidence": "high"
  },
  {
   "id": "e888252dfd32",
@@ -1626,7 +1681,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.5335,
-  "venue_lng": 114.0547
+  "venue_lng": 114.0547,
+  "venue_confidence": "high"
  },
  {
   "id": "a39c44773a46",
@@ -1655,7 +1711,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "bd1b387b9884",
@@ -1684,7 +1741,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "a4dc06ee87df",
@@ -1713,7 +1771,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 52.3269,
-  "venue_lng": 9.8092
+  "venue_lng": 9.8092,
+  "venue_confidence": "high"
  },
  {
   "id": "d22e56477ada",
@@ -1742,7 +1801,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "3aca88597b26",
@@ -1771,7 +1831,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 6.4231,
-  "venue_lng": 3.4453
+  "venue_lng": 3.4453,
+  "venue_confidence": "high"
  },
  {
   "id": "f7709055999a",
@@ -1800,7 +1861,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": null,
-  "venue_lng": null
+  "venue_lng": null,
+  "venue_confidence": null
  },
  {
   "id": "e0acab9276c5",
@@ -1829,7 +1891,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 10.7312,
-  "venue_lng": 106.7215
+  "venue_lng": 106.7215,
+  "venue_confidence": "high"
  },
  {
   "id": "e5993eb636b7",
@@ -1858,7 +1921,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.7732,
-  "venue_lng": 113.7244
+  "venue_lng": 113.7244,
+  "venue_confidence": "high"
  },
  {
   "id": "a4ef75785644",
@@ -1887,7 +1951,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.5335,
-  "venue_lng": 114.0547
+  "venue_lng": 114.0547,
+  "venue_confidence": "high"
  },
  {
   "id": "e022f4af99c5",
@@ -1915,8 +1980,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 31.7338,
+  "venue_lng": 119.8492,
+  "venue_confidence": "medium"
  },
  {
   "id": "bfb66d1ceb5f",
@@ -1945,7 +2011,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.0999,
-  "venue_lng": 113.3609
+  "venue_lng": 113.3609,
+  "venue_confidence": "high"
  },
  {
   "id": "1f5990a50c7e",
@@ -1974,7 +2041,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9031,
-  "venue_lng": 113.6522
+  "venue_lng": 113.6522,
+  "venue_confidence": "high"
  },
  {
   "id": "291ad337c1f4",
@@ -2003,7 +2071,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "d37a26943f27",
@@ -2032,7 +2101,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "72516363f734",
@@ -2063,7 +2133,8 @@
    "第112届中国国际劳动保护用品交易会"
   ],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "aca07731d930",
@@ -2092,7 +2163,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 24.4705,
-  "venue_lng": 118.1794
+  "venue_lng": 118.1794,
+  "venue_confidence": "high"
  },
  {
   "id": "aaad5307b30e",
@@ -2121,7 +2193,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "e82a537bcafb",
@@ -2150,7 +2223,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.4241,
-  "venue_lng": 104.081
+  "venue_lng": 104.081,
+  "venue_confidence": "high"
  },
  {
   "id": "84363687882b",
@@ -2179,7 +2253,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.9713,
-  "venue_lng": 120.9298
+  "venue_lng": 120.9298,
+  "venue_confidence": "high"
  },
  {
   "id": "a1d4c89983e2",
@@ -2208,7 +2283,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.5585,
-  "venue_lng": 104.0753
+  "venue_lng": 104.0753,
+  "venue_confidence": "high"
  },
  {
   "id": "f97048213cca",
@@ -2236,8 +2312,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 24.732,
+  "venue_lng": 118.648,
+  "venue_confidence": "low"
  },
  {
   "id": "814a8e9b3a43",
@@ -2266,7 +2343,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.0133,
-  "venue_lng": 113.0799
+  "venue_lng": 113.0799,
+  "venue_confidence": "high"
  },
  {
   "id": "dbb70e938354",
@@ -2295,7 +2373,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9543,
-  "venue_lng": 113.1619
+  "venue_lng": 113.1619,
+  "venue_confidence": "high"
  },
  {
   "id": "1a72ef4a2aaf",
@@ -2323,8 +2402,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 24.781,
+  "venue_lng": 118.552,
+  "venue_confidence": "low"
  },
  {
   "id": "d3fb4a63d8cf",
@@ -2353,7 +2433,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 40.0742,
-  "venue_lng": 116.5441
+  "venue_lng": 116.5441,
+  "venue_confidence": "high"
  },
  {
   "id": "c30f1a806d35",
@@ -2382,7 +2463,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "6e5a2dc8d076",
@@ -2411,7 +2493,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "23bb7d2c7ee5",
@@ -2440,7 +2523,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.3158,
-  "venue_lng": 120.1085
+  "venue_lng": 120.1085,
+  "venue_confidence": "high"
  },
  {
   "id": "61bb99d78b1b",
@@ -2469,7 +2553,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.2741,
-  "venue_lng": 120.4147
+  "venue_lng": 120.4147,
+  "venue_confidence": "high"
  },
  {
   "id": "7aaf6b61848a",
@@ -2498,7 +2583,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 10.7312,
-  "venue_lng": 106.7215
+  "venue_lng": 106.7215,
+  "venue_confidence": "high"
  },
  {
   "id": "37676e8a3c0c",
@@ -2527,7 +2613,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "6036aef5de44",
@@ -2556,7 +2643,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.7216,
-  "venue_lng": 106.538
+  "venue_lng": 106.538,
+  "venue_confidence": "high"
  },
  {
   "id": "d2dba58ed1a0",
@@ -2587,7 +2675,8 @@
    "Fashion InStyle 香港时装节"
   ],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "247562f0a6af",
@@ -2616,7 +2705,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 20.6529,
-  "venue_lng": -103.3918
+  "venue_lng": -103.3918,
+  "venue_confidence": "high"
  },
  {
   "id": "252ba9f6918b",
@@ -2645,7 +2735,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 36.1043,
-  "venue_lng": 120.4681
+  "venue_lng": 120.4681,
+  "venue_confidence": "high"
  },
  {
   "id": "6ea3849c265f",
@@ -2674,7 +2765,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.4241,
-  "venue_lng": 104.081
+  "venue_lng": 104.081,
+  "venue_confidence": "high"
  },
  {
   "id": "854409224dbe",
@@ -2703,7 +2795,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 1.2824,
-  "venue_lng": 103.8584
+  "venue_lng": 103.8584,
+  "venue_confidence": "high"
  },
  {
   "id": "e727000a8001",
@@ -2732,7 +2825,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.4272,
-  "venue_lng": -81.4639
+  "venue_lng": -81.4639,
+  "venue_confidence": "high"
  },
  {
   "id": "952f878edb46",
@@ -2761,7 +2855,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "b0a12ce2a735",
@@ -2790,7 +2885,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "2554ff7b8754",
@@ -2819,7 +2915,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.8766,
-  "venue_lng": 121.6109
+  "venue_lng": 121.6109,
+  "venue_confidence": "high"
  },
  {
   "id": "f5a690271502",
@@ -2848,7 +2945,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.7732,
-  "venue_lng": 113.7244
+  "venue_lng": 113.7244,
+  "venue_confidence": "high"
  },
  {
   "id": "3d34292cef09",
@@ -2877,7 +2975,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "c6790f803fe4",
@@ -2906,7 +3005,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.4957,
-  "venue_lng": 113.9119
+  "venue_lng": 113.9119,
+  "venue_confidence": "high"
  },
  {
   "id": "a626e3515c37",
@@ -2935,7 +3035,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.3158,
-  "venue_lng": 120.1085
+  "venue_lng": 120.1085,
+  "venue_confidence": "high"
  },
  {
   "id": "352fbdd0a714",
@@ -2964,7 +3065,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 6.4231,
-  "venue_lng": 3.4453
+  "venue_lng": 3.4453,
+  "venue_confidence": "high"
  },
  {
   "id": "2aa6d279b283",
@@ -2993,7 +3095,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.7216,
-  "venue_lng": 106.538
+  "venue_lng": 106.538,
+  "venue_confidence": "high"
  },
  {
   "id": "6626b027f946",
@@ -3022,7 +3125,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "1ddd0a0d0d7b",
@@ -3050,8 +3154,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 31.7532,
+  "venue_lng": 117.2959,
+  "venue_confidence": "high"
  },
  {
   "id": "eeab2a41d283",
@@ -3080,7 +3185,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "9e9571e39822",
@@ -3109,7 +3215,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.5114,
-  "venue_lng": -46.6126
+  "venue_lng": -46.6126,
+  "venue_confidence": "high"
  },
  {
   "id": "9639d1456af5",
@@ -3138,7 +3245,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "f58d1ab57ef2",
@@ -3167,7 +3275,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -33.9175,
-  "venue_lng": 18.4291
+  "venue_lng": 18.4291,
+  "venue_confidence": "high"
  },
  {
   "id": "1f9bdb432373",
@@ -3196,7 +3305,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "63eaddb2b344",
@@ -3225,7 +3335,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 24.5552,
-  "venue_lng": 118.2082
+  "venue_lng": 118.2082,
+  "venue_confidence": "high"
  },
  {
   "id": "2b08ad3fcd50",
@@ -3254,7 +3365,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 24.4705,
-  "venue_lng": 118.1794
+  "venue_lng": 118.1794,
+  "venue_confidence": "high"
  },
  {
   "id": "c3bafc4e0e79",
@@ -3283,7 +3395,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.0999,
-  "venue_lng": 113.3609
+  "venue_lng": 113.3609,
+  "venue_confidence": "high"
  },
  {
   "id": "5ba6ad921444",
@@ -3312,7 +3425,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.5585,
-  "venue_lng": 104.0753
+  "venue_lng": 104.0753,
+  "venue_confidence": "high"
  },
  {
   "id": "b00a68ff424d",
@@ -3340,8 +3454,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 28.045,
+  "venue_lng": 120.692,
+  "venue_confidence": "low"
  },
  {
   "id": "b20e95d43a41",
@@ -3370,7 +3485,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 52.3413,
-  "venue_lng": 4.8899
+  "venue_lng": 4.8899,
+  "venue_confidence": "high"
  },
  {
   "id": "42798dc0f85d",
@@ -3399,7 +3515,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.6128,
-  "venue_lng": 113.2047
+  "venue_lng": 113.2047,
+  "venue_confidence": "high"
  },
  {
   "id": "1c66474ac01e",
@@ -3428,7 +3545,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 32.3933,
-  "venue_lng": -117.0796
+  "venue_lng": -117.0796,
+  "venue_confidence": "high"
  },
  {
   "id": "2db86d8950d3",
@@ -3457,7 +3575,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "105e8bc60820",
@@ -3486,7 +3605,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.7216,
-  "venue_lng": 106.538
+  "venue_lng": 106.538,
+  "venue_confidence": "high"
  },
  {
   "id": "e4ad2e0d2c23",
@@ -3515,7 +3635,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.2317,
-  "venue_lng": 120.2344
+  "venue_lng": 120.2344,
+  "venue_confidence": "high"
  },
  {
   "id": "9428eed7388c",
@@ -3544,7 +3665,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 20.6529,
-  "venue_lng": -103.3918
+  "venue_lng": -103.3918,
+  "venue_confidence": "high"
  },
  {
   "id": "d43530102e91",
@@ -3573,7 +3695,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.5335,
-  "venue_lng": 114.0547
+  "venue_lng": 114.0547,
+  "venue_confidence": "high"
  },
  {
   "id": "8f56bfc69625",
@@ -3602,7 +3725,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -6.1464,
-  "venue_lng": 106.8457
+  "venue_lng": 106.8457,
+  "venue_confidence": "high"
  },
  {
   "id": "7848255c56db",
@@ -3631,7 +3755,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "c180b1fd231c",
@@ -3660,7 +3785,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 36.1043,
-  "venue_lng": 120.4681
+  "venue_lng": 120.4681,
+  "venue_confidence": "high"
  },
  {
   "id": "e56846bbee19",
@@ -3689,7 +3815,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.8766,
-  "venue_lng": 121.6109
+  "venue_lng": 121.6109,
+  "venue_confidence": "high"
  },
  {
   "id": "94025195b3a5",
@@ -3718,7 +3845,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "27ef03d7b096",
@@ -3747,7 +3875,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -26.0017,
-  "venue_lng": 28.1297
+  "venue_lng": 28.1297,
+  "venue_confidence": "high"
  },
  {
   "id": "2ad409be4de4",
@@ -3776,7 +3905,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 20.6529,
-  "venue_lng": -103.3918
+  "venue_lng": -103.3918,
+  "venue_confidence": "high"
  },
  {
   "id": "f408ab8006d5",
@@ -3805,7 +3935,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "7296f0c47602",
@@ -3834,7 +3965,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "ca6a91ea4e4a",
@@ -3863,7 +3995,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.1464,
-  "venue_lng": 113.0747
+  "venue_lng": 113.0747,
+  "venue_confidence": "high"
  },
  {
   "id": "142ec76055b5",
@@ -3892,7 +4025,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 19.4402,
-  "venue_lng": -99.2241
+  "venue_lng": -99.2241,
+  "venue_confidence": "high"
  },
  {
   "id": "7e5f17f74846",
@@ -3921,7 +4055,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "d5e352c24a1b",
@@ -3949,8 +4084,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 26.0233,
+  "venue_lng": 119.3667,
+  "venue_confidence": "medium"
  },
  {
   "id": "d39b73da513a",
@@ -3981,7 +4117,8 @@
    "巴西圣保罗消费电子及家电展"
   ],
   "venue_lat": -23.5164,
-  "venue_lng": -46.6361
+  "venue_lng": -46.6361,
+  "venue_confidence": "high"
  },
  {
   "id": "c7fd72f5c0b8",
@@ -4010,7 +4147,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.8766,
-  "venue_lng": 121.6109
+  "venue_lng": 121.6109,
+  "venue_confidence": "high"
  },
  {
   "id": "511e906c244f",
@@ -4039,7 +4177,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "956f52d8e872",
@@ -4068,7 +4207,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.2317,
-  "venue_lng": 120.2344
+  "venue_lng": 120.2344,
+  "venue_confidence": "high"
  },
  {
   "id": "5084588229ed",
@@ -4096,8 +4236,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 27.8274,
+  "venue_lng": 113.134,
+  "venue_confidence": "low"
  },
  {
   "id": "9f4ba0f8fcd0",
@@ -4126,7 +4267,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 34.4957,
-  "venue_lng": 113.9119
+  "venue_lng": 113.9119,
+  "venue_confidence": "high"
  },
  {
   "id": "6a5bbb8d13f7",
@@ -4155,7 +4297,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 9.0438,
-  "venue_lng": 7.4919
+  "venue_lng": 7.4919,
+  "venue_confidence": "high"
  },
  {
   "id": "3d6e95a1fcfd",
@@ -4184,7 +4327,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "47326efa43c2",
@@ -4213,7 +4357,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "6d424c55e347",
@@ -4242,7 +4387,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "5c85c0ff8175",
@@ -4271,7 +4417,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.8766,
-  "venue_lng": 121.6109
+  "venue_lng": 121.6109,
+  "venue_confidence": "high"
  },
  {
   "id": "aa6236f8dbd0",
@@ -4300,7 +4447,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 3.1781,
-  "venue_lng": 101.6686
+  "venue_lng": 101.6686,
+  "venue_confidence": "high"
  },
  {
   "id": "0329ea0761c5",
@@ -4328,8 +4476,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 35.8246,
+  "venue_lng": 120.0079,
+  "venue_confidence": "high"
  },
  {
   "id": "50dfbbb17107",
@@ -4358,7 +4507,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "d21adf0ee9d3",
@@ -4387,7 +4537,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 10.7312,
-  "venue_lng": 106.7215
+  "venue_lng": 106.7215,
+  "venue_confidence": "high"
  },
  {
   "id": "feb5524d14c8",
@@ -4416,7 +4567,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 35.8246,
-  "venue_lng": 120.0079
+  "venue_lng": 120.0079,
+  "venue_confidence": "high"
  },
  {
   "id": "3ee6f7958e73",
@@ -4445,7 +4597,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 3.1781,
-  "venue_lng": 101.6686
+  "venue_lng": 101.6686,
+  "venue_confidence": "high"
  },
  {
   "id": "1cec39f49d07",
@@ -4474,7 +4627,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -6.1464,
-  "venue_lng": 106.8457
+  "venue_lng": 106.8457,
+  "venue_confidence": "high"
  },
  {
   "id": "0c45e1e36777",
@@ -4503,7 +4657,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "d9ea6984e0f9",
@@ -4532,7 +4687,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -26.1061,
-  "venue_lng": 28.0533
+  "venue_lng": 28.0533,
+  "venue_confidence": "high"
  },
  {
   "id": "050f382782eb",
@@ -4561,7 +4717,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.5164,
-  "venue_lng": -46.6361
+  "venue_lng": -46.6361,
+  "venue_confidence": "high"
  },
  {
   "id": "0e129d80c645",
@@ -4590,7 +4747,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -26.0017,
-  "venue_lng": 28.1297
+  "venue_lng": 28.1297,
+  "venue_confidence": "high"
  },
  {
   "id": "0a4fa68c6450",
@@ -4619,7 +4777,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "9bfe2256f594",
@@ -4648,7 +4807,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "7fb5e25779e0",
@@ -4679,7 +4839,8 @@
    "印度尼西亚国际礼品及家庭用品展"
   ],
   "venue_lat": -6.1464,
-  "venue_lng": 106.8457
+  "venue_lng": 106.8457,
+  "venue_confidence": "high"
  },
  {
   "id": "cc812ce22f4b",
@@ -4708,7 +4869,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.0999,
-  "venue_lng": 113.3609
+  "venue_lng": 113.3609,
+  "venue_confidence": "high"
  },
  {
   "id": "b0e63d16b13b",
@@ -4737,7 +4899,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "2cd21e70f7ca",
@@ -4766,7 +4929,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "b1363b9e9d6a",
@@ -4795,7 +4959,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 19.4402,
-  "venue_lng": -99.2241
+  "venue_lng": -99.2241,
+  "venue_confidence": "high"
  },
  {
   "id": "663bd86325e9",
@@ -4824,7 +4989,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.3252,
-  "venue_lng": 120.7044
+  "venue_lng": 120.7044,
+  "venue_confidence": "high"
  },
  {
   "id": "4af6935b7f1c",
@@ -4853,7 +5019,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 52.5034,
-  "venue_lng": 13.274
+  "venue_lng": 13.274,
+  "venue_confidence": "high"
  },
  {
   "id": "48e93d4f594f",
@@ -4882,7 +5049,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.2377,
-  "venue_lng": 113.0436
+  "venue_lng": 113.0436,
+  "venue_confidence": "high"
  },
  {
   "id": "232123eb60ab",
@@ -4911,7 +5079,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 36.1043,
-  "venue_lng": 120.4681
+  "venue_lng": 120.4681,
+  "venue_confidence": "high"
  },
  {
   "id": "5781c5c67120",
@@ -4940,7 +5109,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "dac9319522c7",
@@ -4969,7 +5139,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 35.0176,
-  "venue_lng": 118.41
+  "venue_lng": 118.41,
+  "venue_confidence": "high"
  },
  {
   "id": "919dd78f2fa6",
@@ -4998,7 +5169,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.5065,
-  "venue_lng": 114.2428
+  "venue_lng": 114.2428,
+  "venue_confidence": "high"
  },
  {
   "id": "dd53463e3fc6",
@@ -5027,7 +5199,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "caac6118761b",
@@ -5056,7 +5229,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 6.4231,
-  "venue_lng": 3.4453
+  "venue_lng": 3.4453,
+  "venue_confidence": "high"
  },
  {
   "id": "338ad6aa58b2",
@@ -5085,7 +5259,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -26.0017,
-  "venue_lng": 28.1297
+  "venue_lng": 28.1297,
+  "venue_confidence": "high"
  },
  {
   "id": "8eb5c72271a7",
@@ -5114,7 +5289,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "96141d150b42",
@@ -5143,7 +5319,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "2f354051a284",
@@ -5172,7 +5349,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 30.5065,
-  "venue_lng": 114.2428
+  "venue_lng": 114.2428,
+  "venue_confidence": "high"
  },
  {
   "id": "c2b1180309ba",
@@ -5201,7 +5379,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 10.8559,
-  "venue_lng": 106.628
+  "venue_lng": 106.628,
+  "venue_confidence": "high"
  },
  {
   "id": "1b3f597af1bf",
@@ -5230,7 +5409,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 20.6529,
-  "venue_lng": -103.3918
+  "venue_lng": -103.3918,
+  "venue_confidence": "high"
  },
  {
   "id": "6da38b26b856",
@@ -5259,7 +5439,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.3158,
-  "venue_lng": 120.1085
+  "venue_lng": 120.1085,
+  "venue_confidence": "high"
  },
  {
   "id": "3c4a0c268678",
@@ -5288,7 +5469,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "3f51bd0aa7c9",
@@ -5317,7 +5499,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.7216,
-  "venue_lng": 106.538
+  "venue_lng": 106.538,
+  "venue_confidence": "high"
  },
  {
   "id": "a337ff323abe",
@@ -5346,7 +5529,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.7216,
-  "venue_lng": 106.538
+  "venue_lng": 106.538,
+  "venue_confidence": "high"
  },
  {
   "id": "169737c46891",
@@ -5375,7 +5559,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 36.6352,
-  "venue_lng": 117.0188
+  "venue_lng": 117.0188,
+  "venue_confidence": "high"
  },
  {
   "id": "933eea823497",
@@ -5404,7 +5589,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.8109,
-  "venue_lng": 108.3758
+  "venue_lng": 108.3758,
+  "venue_confidence": "high"
  },
  {
   "id": "e1aa488445ff",
@@ -5433,7 +5619,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 37.4031,
-  "venue_lng": 122.3216
+  "venue_lng": 122.3216,
+  "venue_confidence": "high"
  },
  {
   "id": "df7bff07d5c5",
@@ -5461,8 +5648,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 31.7532,
+  "venue_lng": 117.2959,
+  "venue_confidence": "high"
  },
  {
   "id": "450fcda2f4c9",
@@ -5491,7 +5679,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 6.4231,
-  "venue_lng": 3.4453
+  "venue_lng": 3.4453,
+  "venue_confidence": "high"
  },
  {
   "id": "507c1af47443",
@@ -5520,7 +5709,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -23.6445,
-  "venue_lng": -46.6295
+  "venue_lng": -46.6295,
+  "venue_confidence": "high"
  },
  {
   "id": "b543db1a7318",
@@ -5549,7 +5739,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "153d0f2bbbc1",
@@ -5578,7 +5769,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 40.0689,
-  "venue_lng": 116.5431
+  "venue_lng": 116.5431,
+  "venue_confidence": "high"
  },
  {
   "id": "5b691ebd6f53",
@@ -5607,7 +5799,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": null,
-  "venue_lng": null
+  "venue_lng": null,
+  "venue_confidence": null
  },
  {
   "id": "c138b4c05ceb",
@@ -5636,7 +5829,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 24.4705,
-  "venue_lng": 118.1794
+  "venue_lng": 118.1794,
+  "venue_confidence": "high"
  },
  {
   "id": "3b28311e6511",
@@ -5665,7 +5859,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -26.0017,
-  "venue_lng": 28.1297
+  "venue_lng": 28.1297,
+  "venue_confidence": "high"
  },
  {
   "id": "dc77977666ff",
@@ -5694,7 +5889,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 9.0644,
-  "venue_lng": 7.4846
+  "venue_lng": 7.4846,
+  "venue_confidence": "high"
  },
  {
   "id": "d5af922332b9",
@@ -5723,7 +5919,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "09ad2ba778de",
@@ -5752,7 +5949,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.0194,
-  "venue_lng": 120.7148
+  "venue_lng": 120.7148,
+  "venue_confidence": "high"
  },
  {
   "id": "e6b3b258b3bf",
@@ -5781,7 +5979,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "9d53c75ca96e",
@@ -5810,7 +6009,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 19.3947,
-  "venue_lng": -99.1739
+  "venue_lng": -99.1739,
+  "venue_confidence": "high"
  },
  {
   "id": "a210fa32baf8",
@@ -5839,7 +6039,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 19.4402,
-  "venue_lng": -99.2241
+  "venue_lng": -99.2241,
+  "venue_confidence": "high"
  },
  {
   "id": "10dfc9f6941e",
@@ -5868,7 +6069,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.1009,
-  "venue_lng": 113.3622
+  "venue_lng": 113.3622,
+  "venue_confidence": "high"
  },
  {
   "id": "e4ab736c9517",
@@ -5897,7 +6099,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.2424,
-  "venue_lng": 112.9732
+  "venue_lng": 112.9732,
+  "venue_confidence": "high"
  },
  {
   "id": "2b61ba9fe9b6",
@@ -5926,7 +6129,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "c21ae96bb004",
@@ -5955,7 +6159,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9543,
-  "venue_lng": 113.1619
+  "venue_lng": 113.1619,
+  "venue_confidence": "high"
  },
  {
   "id": "e5dc5d309544",
@@ -5984,7 +6189,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 29.3158,
-  "venue_lng": 120.1085
+  "venue_lng": 120.1085,
+  "venue_confidence": "high"
  },
  {
   "id": "65dc745c3b7f",
@@ -6013,7 +6219,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.9543,
-  "venue_lng": 113.1619
+  "venue_lng": 113.1619,
+  "venue_confidence": "high"
  },
  {
   "id": "23f0c996d5a7",
@@ -6042,7 +6249,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.9947,
-  "venue_lng": 118.7094
+  "venue_lng": 118.7094,
+  "venue_confidence": "high"
  },
  {
   "id": "52757f217655",
@@ -6071,7 +6279,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.6128,
-  "venue_lng": 113.2047
+  "venue_lng": 113.2047,
+  "venue_confidence": "high"
  },
  {
   "id": "28dd79199b24",
@@ -6100,7 +6309,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 19.4402,
-  "venue_lng": -99.2241
+  "venue_lng": -99.2241,
+  "venue_confidence": "high"
  },
  {
   "id": "44cfdacd7ae4",
@@ -6129,7 +6339,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "53073b18f57d",
@@ -6161,7 +6372,8 @@
    "FILM & TAPE EXPO 2027 功能薄膜与胶带展"
   ],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "03c8bb71ff20",
@@ -6190,7 +6402,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "42a921d65cfb",
@@ -6219,7 +6432,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "ad2940bb3598",
@@ -6248,7 +6462,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.4125,
-  "venue_lng": 116.8367
+  "venue_lng": 116.8367,
+  "venue_confidence": "high"
  },
  {
   "id": "68488643c711",
@@ -6277,7 +6492,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 36.2291,
-  "venue_lng": 120.2068
+  "venue_lng": 120.2068,
+  "venue_confidence": "high"
  },
  {
   "id": "66471a6cb086",
@@ -6306,7 +6522,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "bc4a20e3da7f",
@@ -6335,7 +6552,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "b8e4a68699af",
@@ -6364,7 +6582,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": null,
-  "venue_lng": null
+  "venue_lng": null,
+  "venue_confidence": null
  },
  {
   "id": "60b8be6c32e3",
@@ -6393,7 +6612,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -6.1464,
-  "venue_lng": 106.8457
+  "venue_lng": 106.8457,
+  "venue_confidence": "high"
  },
  {
   "id": "58ec0c2b3f17",
@@ -6422,7 +6642,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "25c556b62a07",
@@ -6451,7 +6672,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.1917,
-  "venue_lng": 121.2975
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "7d57cc239dbf",
@@ -6480,7 +6702,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 10.7312,
-  "venue_lng": 106.7215
+  "venue_lng": 106.7215,
+  "venue_confidence": "high"
  },
  {
   "id": "b54ee31cf839",
@@ -6509,7 +6732,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 23.0999,
-  "venue_lng": 113.3609
+  "venue_lng": 113.3609,
+  "venue_confidence": "high"
  },
  {
   "id": "8a92430889ff",
@@ -6538,7 +6762,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 31.2119,
-  "venue_lng": 121.5635
+  "venue_lng": 121.5635,
+  "venue_confidence": "high"
  },
  {
   "id": "8d83eb7b4123",
@@ -6567,7 +6792,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.7012,
-  "venue_lng": 113.7693
+  "venue_lng": 113.7693,
+  "venue_confidence": "high"
  },
  {
   "id": "6b6163488009",
@@ -6596,7 +6822,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.2834,
-  "venue_lng": 114.1731
+  "venue_lng": 114.1731,
+  "venue_confidence": "high"
  },
  {
   "id": "7d0702ca4b5b",
@@ -6624,8 +6851,9 @@
   "source_code": null,
   "test_override": false,
   "co_names": [],
-  "venue_lat": null,
-  "venue_lng": null
+  "venue_lat": 35.8246,
+  "venue_lng": 120.0079,
+  "venue_confidence": "high"
  },
  {
   "id": "a582d718f7df",
@@ -6654,7 +6882,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 22.8191,
-  "venue_lng": 113.6779
+  "venue_lng": 113.6779,
+  "venue_confidence": "high"
  },
  {
   "id": "8aa59bb04e91",
@@ -6683,7 +6912,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 28.4272,
-  "venue_lng": -81.4639
+  "venue_lng": -81.4639,
+  "venue_confidence": "high"
  },
  {
   "id": "2b88eb527531",
@@ -6712,7 +6942,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 19.4402,
-  "venue_lng": -99.2241
+  "venue_lng": -99.2241,
+  "venue_confidence": "high"
  },
  {
   "id": "42232aa02f75",
@@ -6741,7 +6972,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": -29.3684,
-  "venue_lng": -50.8817
+  "venue_lng": -50.8817,
+  "venue_confidence": "high"
  },
  {
   "id": "c6013a81022e",
@@ -6770,7 +7002,8 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 3.1531,
-  "venue_lng": 101.7126
+  "venue_lng": 101.7126,
+  "venue_confidence": "high"
  },
  {
   "id": "4fafd471b3d5",
@@ -6799,6 +7032,7 @@
   "test_override": false,
   "co_names": [],
   "venue_lat": 3.1781,
-  "venue_lng": 101.6686
+  "venue_lng": 101.6686,
+  "venue_confidence": "high"
  }
 ]
