@@ -272,13 +272,11 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
         if(typeof ev.venue_lat==='number'&&typeof ev.venue_lng==='number') gdist=havM(glat,glng,ev.venue_lat,ev.venue_lng); }
       const att={promo_code:code,event_id:id,device,lat:glat,lng:glng,distance_m:gdist,accuracy_m:geo.accuracy_m||null};
       if(device==='pc'){ logAttempt(Object.assign(att,{reason:'pc_blocked'})); return resp(false,{error:'链接和二维码仅可在手机端生成，请用手机打开'}); }
-      if(device==='mobile'){
+      if(device==='mobile' && ev.scope!=='overseas'){
         if(glat===null){ logAttempt(Object.assign(att,{reason:'deny_or_fail'})); return resp(false,{error:'需授权定位后才能生成，请允许定位'}); }
-        if(ev.scope!=='overseas'){
-          if(gdist===null){ logAttempt(Object.assign(att,{reason:'no_venue_coord'})); return resp(false,{error:'该展馆坐标待补，暂无法校验位置'}); }
-          if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 2km 范围，请到场后生成'}); }
-        }
-      } else { logAttempt(Object.assign(att,{reason:glat===null?'pc_no_fix':'pc_trace'})); }
+        if(gdist===null){ logAttempt(Object.assign(att,{reason:'no_venue_coord'})); return resp(false,{error:'该展馆坐标待补，暂无法校验位置'}); }
+        if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 2km 范围，请到场后生成'}); }
+      } else if(ev.scope!=='overseas'){ logAttempt(Object.assign(att,{reason:glat===null?'pc_no_fix':'pc_trace'})); }
       const link='https://www.xtransfer.cn/register?businessSource='+encodeURIComponent(ev.source_code)+'&code='+encodeURIComponent(code);
       const rs=recs(); const now=new Date().toISOString();
       const ex=rs.find(r=>r.promo_code===code&&r.event_id===id);
@@ -393,7 +391,7 @@ function fmtMD(iso){ return iso ? iso.slice(5).replace('-','.') : ''; }
 function render(){
   const rows = filtered();
   if(VIEW === 'xt'){
-    $('viewNote').textContent = 'XT 确认参展、开展日在未来30天内（含展期中）；生成通道＝开展前7个工作日～闭展后14天；生成需手机端＋授权定位＋展馆2km内；底部可展开"前两周已结束·仍可申请"';
+    $('viewNote').textContent = 'XT 确认参展、开展日在未来30天内（含展期中）；生成通道＝开展前7个工作日～闭展后14天；生成需手机端＋授权定位＋展馆2km内（海外场除外）；底部可展开"前两周已结束·仍可申请"';
     const main = rows.filter(e=>e.end_date >= TODAY);
     const ended = rows.filter(e=>e.end_date < TODAY);
     $('stats').innerHTML = '近30天 XT 参展 <b>' + main.length + '</b> 场 · 通道开放 <b>' + rows.filter(e=>e.can_generate).length + '</b> 场 · 前两周已结束仍可申请 <b>' + ended.length + '</b> 场';
@@ -445,7 +443,7 @@ function cardHTML(e){
           (e.source_code ? '<div>businessSource：' + esc(e.source_code) + '</div>' : '') +
           '<div>官网：' + (e.website ? '<a href="' + esc(e.website) + '" target="_blank" rel="noopener">' + esc(e.website) + '</a>' : '暂未收录') + '</div>' +
         '</div>' +
-      '</div><div>' + btn + (deviceType()==='pc'?'':'<div class="cond">📍 '+(e.scope==='overseas'?'需授权定位（海外不判距离）':'需授权定位·距展馆≤2km')+'</div>') + '</div></div>' +
+      '</div><div>' + btn + (deviceType()==='pc'||e.scope==='overseas'?'':'<div class="cond">📍 需授权定位·距展馆≤2km</div>') + '</div></div>' +
     '</div>';
 }
 function toggleDetail(id, el){
@@ -460,7 +458,7 @@ function openGen(id){
   if(!curEvent) return;
   $('mTitle').textContent = curEvent.name;
   $('mSub').textContent = dateLabel(curEvent) + ' · ' + [curEvent.city, curEvent.venue].filter(Boolean).join(' · ');
-  $('mCond').textContent = deviceType()==='pc' ? '📍 链接和二维码仅可在手机端生成，且需授权定位·距展馆≤2km' : (curEvent.scope==='overseas' ? '📍 生成条件：授权定位（海外不判距离）' : '📍 生成条件：授权定位·距展馆≤2km');
+  $('mCond').textContent = deviceType()==='pc' ? '📍 链接和二维码仅可在手机端生成，且需授权定位·距展馆≤2km' : (curEvent.scope==='overseas' ? '📍 生成条件：仅手机端' : '📍 生成条件：授权定位·距展馆≤2km');
   $('mCode').value = savedCode();
   $('mErr').style.display = 'none';
   setGeoLine('');
@@ -513,11 +511,13 @@ async function doGenerate(){
   }
   $('mErr').style.display = 'none';
   const device = deviceType();
+  const overseas = curEvent && curEvent.scope==='overseas';
   if(device==='pc'){ $('mErr').textContent='链接和二维码仅可在手机端生成，请用手机打开'; $('mErr').style.display='block'; return; }
   const isTest = !!curEvent.test_override;
   $('mGen').disabled = true; $('mGen').textContent = '定位中…';
   const geo = { device };
   try{
+    if(overseas) throw new Error('overseas-no-geo');
     const pos = await getPos(device === 'mobile' ? 8000 : 5000);
     geo.lat = pos.coords.latitude; geo.lng = pos.coords.longitude;
     if(curEvent.venue_lat != null && curEvent.venue_lng != null){
@@ -534,7 +534,8 @@ async function doGenerate(){
       setGeoLine(device === 'mobile' ? '定位✓（展馆坐标待补）' : 'PC留痕（展馆坐标待补）');
     }
   }catch(e){
-    if(device === 'mobile' && !isTest){
+    if(overseas){ setGeoLine(''); }
+    else if(device === 'mobile' && !isTest){
       $('mErr').textContent = '手机端需授权定位、且距展馆 2km 内才能生成';
       $('mErr').style.display = 'block';
       $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
