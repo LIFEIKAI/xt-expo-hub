@@ -417,7 +417,7 @@ function cardHTML(e){
     const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
     const test = e.test_override ? '<span class="badge b-test">【测试场】</span>' : '';
     let btn;
-    if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成</div><div class="cond">📍 且需授权定位·距展馆≤2km'+(e.scope==='overseas'?'（海外仅要求授权）':'')+'</div></div>'; }
+    if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成</div>'+(e.scope==='overseas'?'':'<div class="cond">📍 且需授权定位·距展馆≤2km</div>')+'</div>'; }
     else if(e.can_generate){
       btn = '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>' + (e.end_date < TODAY ? '<div class="block-label">申请截止 ' + fmtMD(e.gen_end) + '</div>' : '');
     }else if(e.block_reason === 'too_early'){
@@ -458,7 +458,7 @@ function openGen(id){
   if(!curEvent) return;
   $('mTitle').textContent = curEvent.name;
   $('mSub').textContent = dateLabel(curEvent) + ' · ' + [curEvent.city, curEvent.venue].filter(Boolean).join(' · ');
-  $('mCond').textContent = deviceType()==='pc' ? '📍 链接和二维码仅可在手机端生成，且需授权定位·距展馆≤2km' : (curEvent.scope==='overseas' ? '📍 生成条件：仅手机端' : '📍 生成条件：授权定位·距展馆≤2km');
+  $('mCond').textContent = deviceType()==='pc' ? (curEvent.scope==='overseas' ? '📍 链接和二维码仅可在手机端生成' : '📍 链接和二维码仅可在手机端生成，且需授权定位·距展馆≤2km') : (curEvent.scope==='overseas' ? '📍 生成条件：仅手机端' : '📍 生成条件：授权定位·距展馆≤2km');
   $('mCode').value = savedCode();
   $('mErr').style.display = 'none';
   setGeoLine('');
