@@ -236,6 +236,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const logAttempt=(rec)=>{try{const k='xt_geo_attempts';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push(Object.assign({ts:new Date().toISOString()},rec));localStorage.setItem(k,JSON.stringify(arr.slice(-200)));}catch(e){}};
   function elig(e,t){
     if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
+    if(e.test_override) return {can:true,reason:null,label:'测试模式',gen_start:null,gen_end:null};
     if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
     if(!e.start_date||!e.end_date) return {can:false,reason:'no_date',label:'展期待公布'};
     const gs=minusWD(e.start_date,PRE_WD), ge=addDays(e.end_date,POST_DAYS);
@@ -730,10 +731,6 @@ loadEvents();
     if(window.__MOCK_POS__) return Promise.resolve({coords:window.__MOCK_POS__});
     return realGetPos(timeout);
   };
-  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
-  const addD=(iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
-  const testEv={id:'TEST-GZ',scope:'domestic',name:'【测试】广交会展馆·定位闸门验证',intent:'确认',grade:'S',region1:'广东',city:'广州',venue:'广交会展馆',venue_lat:V.lat,venue_lng:V.lng,exhibitor_count:32000,start_date:today,end_date:addD(today,3),date_text:'测试窗口',source_code:'TESTGZ01',can_generate:true,block_reason:null,block_label:'',gen_start:addD(today,-7),gen_end:addD(today,17),co_names:[]};
-  const wait=setInterval(()=>{ if(window.EVENTS && EVENTS.length){ clearInterval(wait); if(!EVENTS.find(e=>e.id==='TEST-GZ')){ EVENTS.unshift(testEv); render(); } } },200);
 })();
 </script>
 </body>
