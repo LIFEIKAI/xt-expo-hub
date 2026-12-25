@@ -335,7 +335,7 @@ function fillSelect(sel, values, placeholder){
 // 视图基础集：XT参展视图＝确认＋开展日在未来30天内（含展期中）＋闭展不超过14天（底部折叠区）
 function baseRows(){
   if(VIEW === 'all') return EVENTS;
-  return EVENTS.filter(e => e.intent === '确认' && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= LOOKBACK);
+  return EVENTS.filter(e => e.test_override || (e.intent === '确认' && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= LOOKBACK));
 }
 function buildFilterOptions(){ refreshRegionCity(); }
 function refreshRegionCity(){
