@@ -269,6 +269,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
       if(typeof geo.lat==='number'&&typeof geo.lng==='number'){ glat=geo.lat; glng=geo.lng;
         if(typeof ev.venue_lat==='number'&&typeof ev.venue_lng==='number') gdist=havM(glat,glng,ev.venue_lat,ev.venue_lng); }
       const att={promo_code:code,event_id:id,device,lat:glat,lng:glng,distance_m:gdist,accuracy_m:geo.accuracy_m||null};
+      if(device==='pc'){ logAttempt(Object.assign(att,{reason:'pc_blocked'})); return resp(false,{error:'链接和二维码仅可在手机端生成，请用手机打开'}); }
       if(device==='mobile'){
         if(glat===null){ logAttempt(Object.assign(att,{reason:'deny_or_fail'})); return resp(false,{error:'需授权定位后才能生成，请允许定位'}); }
         if(ev.scope!=='overseas'){
@@ -415,7 +416,8 @@ function cardHTML(e){
     const scope = '<span class="badge ' + (e.scope==='domestic'?'b-domestic':'b-overseas') + '">' + (e.scope==='domestic'?'国内':'海外') + '</span>';
     const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
     let btn;
-    if(e.can_generate){
+    if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成，请用手机打开</div></div>'; }
+    else if(e.can_generate){
       btn = '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>' + (e.end_date < TODAY ? '<div class="block-label">申请截止 ' + fmtMD(e.gen_end) + '</div>' : '');
     }else if(e.block_reason === 'too_early'){
       btn = '<div><button class="btn" disabled>未开放</button><div class="block-label">开放日 ' + fmtMD(e.gen_start) + '（开展前7个工作日）</div></div>';
@@ -507,6 +509,7 @@ async function doGenerate(){
   }
   $('mErr').style.display = 'none';
   const device = deviceType();
+  if(device==='pc'){ $('mErr').textContent='链接和二维码仅可在手机端生成，请用手机打开'; $('mErr').style.display='block'; return; }
   const isTest = !!curEvent.test_override;
   $('mGen').disabled = true; $('mGen').textContent = '定位中…';
   const geo = { device };
@@ -709,7 +712,7 @@ loadEvents();
 
 <!-- ===== 测试通道专用脚手架（正式包剥离）===== -->
 <div id="testBanner" style="background:#803500;color:#fff;text-align:center;font-size:12px;padding:6px 10px;font-weight:600">测试通道 · 含测试事件与模拟定位 · 非正式版本</div>
-<div id="mockPanel" style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #FE6C04;padding:10px 12px;z-index:99;font-size:12px">
+<div id="mockWrap" style="margin:10px 16px 0"><button class="btn btn-ghost btn-sm" onclick="toggleMockPanel()">📍 定位测试面板（测试通道）<span id="mockCaret">▾</span></button><div id="mockPanel" style="display:none;background:#fff;border:1px solid #FFE3D0;border-radius:10px;padding:10px 12px;margin-top:6px;font-size:12px">
   <b style="color:#803500">定位选择（测试用·选中即视为你的GPS）</b> <span id="mockState" style="color:#8a8f9c">当前：真实GPS</span>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
     <button class="btn btn-ghost btn-sm" onclick="setPoi('广州广铝国际中心')">广州·广铝国际中心</button>
@@ -722,9 +725,11 @@ loadEvents();
     <button class="btn btn-primary btn-sm" onclick="clearMock()">真实GPS</button>
   </div>
 </div>
+</div>
 <script>
 (function(){
   const V={lat:23.1009,lng:113.3622};
+  window.toggleMockPanel=function(){ const p=document.getElementById('mockPanel'); const open=p.style.display!=='none'; p.style.display=open?'none':'block'; document.getElementById('mockCaret').textContent=open?'▾':'▴'; };
   window.__MOCK_POS__=null; window.__MOCK_DENY__=false;
   window.setMock=function(dLat,label){ const c=(window.curEvent&&typeof curEvent.venue_lat==='number')?{lat:curEvent.venue_lat,lng:curEvent.venue_lng}:V; window.__MOCK_DENY__=false; window.__MOCK_POS__={latitude:c.lat+dLat,longitude:c.lng,accuracy:15}; document.getElementById('mockState').textContent='当前定位：'+label; };
   const POIS={'广州广铝国际中心':[23.1066,113.3423],'广州南丰汇商场':[23.0986,113.3663],'广州天河体育中心':[23.1405,113.3194],'上海万硕大厦':[31.2586,121.5086],'上海龙阳路地铁站':[31.2036,121.5576],'上海源深体育中心':[31.2348,121.5348]};
