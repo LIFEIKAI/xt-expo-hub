@@ -231,7 +231,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const addDays = (iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
   const minusWD = (iso,n)=>{ let d=new Date(iso+'T00:00:00Z'); let left=n; while(left>0){ d=new Date(d.getTime()-86400000); const w=d.getUTCDay(); if(w!==0&&w!==6) left--; } return d.toISOString().slice(0,10); };
   const POST_DAYS=14, PRE_WD=7;
-  const GEO_LIMIT=3000;
+  const GEO_LIMIT=2000;
   const havM=(la1,lo1,la2,lo2)=>{const R=6371000,r=Math.PI/180,dLa=(la2-la1)*r,dLo=(lo2-lo1)*r;const a=Math.sin(dLa/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(a)));};
   const logAttempt=(rec)=>{try{const k='xt_geo_attempts';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push(Object.assign({ts:new Date().toISOString()},rec));localStorage.setItem(k,JSON.stringify(arr.slice(-200)));}catch(e){}};
   function elig(e,t){
@@ -274,7 +274,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
         if(glat===null){ logAttempt(Object.assign(att,{reason:'deny_or_fail'})); return resp(false,{error:'需授权定位后才能生成，请允许定位'}); }
         if(ev.scope!=='overseas'){
           if(gdist===null){ logAttempt(Object.assign(att,{reason:'no_venue_coord'})); return resp(false,{error:'该展馆坐标待补，暂无法校验位置'}); }
-          if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 3km 范围，请到场后生成'}); }
+          if(gdist>GEO_LIMIT){ logAttempt(Object.assign(att,{reason:'out_of_range'})); return resp(false,{error:'距展馆 '+(gdist/1000).toFixed(1)+'km，超出 2km 范围，请到场后生成'}); }
         }
       } else { logAttempt(Object.assign(att,{reason:glat===null?'pc_no_fix':'pc_trace'})); }
       const link='https://www.xtransfer.cn/register?businessSource='+encodeURIComponent(ev.source_code)+'&code='+encodeURIComponent(code);
@@ -294,7 +294,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
 })();
 </script>
 <script>
-let EVENTS = [], TODAY = '', HORIZON = '', LOOKBACK = '', GEO_LIMIT = 3000;
+let EVENTS = [], TODAY = '', HORIZON = '', LOOKBACK = '', GEO_LIMIT = 2000;
 let curEvent = null, curLink = '', curQrName = '', curMeta = null;
 function shortName(e){
   let s = e.approval_name || e.name || '';
@@ -314,7 +314,7 @@ async function loadEvents(){
     const r = await fetch('/api/events');
     const j = await r.json();
     if(!r.ok) throw new Error(j.error || '加载失败');
-    EVENTS = j.events; TODAY = j.today; HORIZON = j.horizon; LOOKBACK = j.lookback || j.today; GEO_LIMIT = j.geo_limit_m || 3000;
+    EVENTS = j.events; TODAY = j.today; HORIZON = j.horizon; LOOKBACK = j.lookback || j.today; GEO_LIMIT = j.geo_limit_m || 2000;
     buildFilterOptions(); render();
   }catch(e){
     $('list').innerHTML = '<div class="empty">数据加载失败：' + esc(e.message) + '<br><br><button class="btn btn-ghost" onclick="loadEvents()">重试</button></div>';
@@ -415,6 +415,7 @@ function cardHTML(e){
     const g = e.grade ? '<span class="badge b-grade-' + esc(e.grade) + '">' + esc(e.grade) + '级</span>' : '';
     const scope = '<span class="badge ' + (e.scope==='domestic'?'b-domestic':'b-overseas') + '">' + (e.scope==='domestic'?'国内':'海外') + '</span>';
     const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
+    const test = e.test_override ? '<span class="badge b-test">【测试场】</span>' : '';
     let btn;
     if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成，请用手机打开</div></div>'; }
     else if(e.can_generate){
@@ -430,7 +431,7 @@ function cardHTML(e){
     return '<div class="card">' +
       '<div class="top"><div style="flex:1">' +
         '<h3>' + esc(e.name) + '</h3>' +
-        '<div class="badges">' + g + scope + statusChip(e) + co + '</div>' +
+        '<div class="badges">' + g + scope + statusChip(e) + test + co + '</div>' +
         '<div class="meta"><span>📅 <b>' + esc(dateLabel(e)) + '</b></span><span>📍 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '</span><span>🏛 ' + esc(e.venue || '展馆待定') + '</span>' + scale + '</div>' +
         '<span class="more" onclick="toggleDetail(\'' + e.id + '\', this)">展开详情 ▾</span>' +
         '<div class="detail" id="d-' + e.id + '">' +
@@ -520,7 +521,7 @@ async function doGenerate(){
       const d = haversineM(geo.lat, geo.lng, curEvent.venue_lat, curEvent.venue_lng);
       geo.distance_m = d;
       if(device === 'mobile' && !isTest && curEvent.scope !== 'overseas' && d > GEO_LIMIT){
-        $('mErr').textContent = '距展馆 ' + (d/1000).toFixed(1) + 'km，超出 3km 范围，请到场后生成';
+        $('mErr').textContent = '距展馆 ' + (d/1000).toFixed(1) + 'km，超出 2km 范围，请到场后生成';
         $('mErr').style.display = 'block';
         $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
         return;
@@ -531,7 +532,7 @@ async function doGenerate(){
     }
   }catch(e){
     if(device === 'mobile' && !isTest){
-      $('mErr').textContent = '手机端需授权定位、且距展馆 3km 内才能生成';
+      $('mErr').textContent = '手机端需授权定位、且距展馆 2km 内才能生成';
       $('mErr').style.display = 'block';
       $('mGen').disabled = false; $('mGen').textContent = '生成专属链接＋二维码';
       return;
