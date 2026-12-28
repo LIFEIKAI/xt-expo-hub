@@ -191,7 +191,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   </div>
 
   <footer>
-    数据来源：2027全年外部展会搜集（评估版）· 每周更新<br>
+    数据来源：2027展会确认表（12.28版）＋全年外部展会评估表 · 定期更新<br>
     生成规则：仅开放近期参展活动（开展日在近30天内或展期中）· 邀请码一人一码，请妥善保管
   </footer>
 </div>
@@ -402,7 +402,7 @@ function render(){
             '<div id="endedList" style="display:none">' + (ended.length ? ended.map(cardHTML).join('') : '<div class="empty">近两周暂无已结束活动</div>') + '</div>';
     $('list').innerHTML = html;
   }else{
-    $('viewNote').textContent = '2027 全年外部展会搜集（国内+海外），含未确认参展的评估场次；生成通道＝确认参展＋开展前7个工作日～闭展后14天';
+    $('viewNote').textContent = '2027 全年外部展会搜集（国内·含港澳），含确认参展与评估待定场次；生成通道＝确认参展＋开展前7个工作日～闭展后14天';
     $('stats').innerHTML = '全年共 <b>' + EVENTS.length + '</b> 场 · 筛选结果 <b>' + rows.length + '</b> 场';
     $('list').innerHTML = rows.length ? rows.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">没有符合条件的展会，换个筛选试试</div>';
   }
