@@ -392,6 +392,20 @@ function dateLabel(e){
   }
   return e.date_text || '展期待定';
 }
+function locLabel(e){
+  let r = e.region1_raw || e.region1 || '';
+  let c = (e.city_raw || e.city || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+  if(/县$/.test(c)) c = (e.city || '') + '市';
+  const special = /香港|澳门/.test(r + c);
+  if(!special){
+    const AR = {内蒙古:'内蒙古自治区', 广西:'广西壮族自治区', 宁夏:'宁夏回族自治区', 新疆:'新疆维吾尔自治区', 西藏:'西藏自治区'};
+    if(AR[r]) r = AR[r];
+    else if(r && !/(省|市|自治区|特别行政区)$/.test(r)) r += '省';
+    if(c && !/(市|州|盟|县)$/.test(c)) c += '市';
+  }
+  if(r && c && r.replace(/市$/, '') === c.replace(/市$/, '')) return c;
+  return [r, c].filter(Boolean).join(' · ');
+}
 function statusChip(e){
   if(!e.start_date) return '';
   if(e.end_date < TODAY) return '<span class="badge b-待定">已结束</span>';
@@ -452,11 +466,10 @@ function cardHTML(e){
       '<div class="top"><div style="flex:1">' +
         '<h3>' + esc(e.name) + '</h3>' +
         '<div class="badges">' + g + scope + statusChip(e) + test + co + poc + '</div>' +
-        '<div class="meta"><span>📅 <b>' + esc(dateLabel(e)) + '</b></span><span>📍 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '</span><span>🏛 ' + esc(e.venue || '展馆待定') + '</span>' + scale + '</div>' +
+        '<div class="meta"><span>📅 <b>' + esc(dateLabel(e)) + '</b></span><span>📍 ' + esc(locLabel(e)) + '</span><span>🏛 ' + esc(e.venue || '展馆待定') + '</span>' + scale + '</div>' +
         '<span class="more" onclick="toggleDetail(\'' + e.id + '\', this)">展开详情 ▾</span>' +
         '<div class="detail" id="d-' + e.id + '">' +
           ((e.co_names && e.co_names.length) ? '<div>同期同馆联展：' + esc(e.co_names.join('／')) + '（已合并为一场，规模取各展最大值）</div>' : '') +
-          ((e.city_raw && e.city_raw !== e.city) || (e.region1_raw && e.region1_raw !== e.region1) ? '<div>原始表地点：' + esc([e.region1_raw, e.city_raw].filter(Boolean).join(' · ')) + '（已归一为 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '）</div>' : '') +
           (e.industry ? '<div>行业：' + esc(e.industry) + '</div>' : '') +
           (e.audience ? '<div>观众规模：' + esc(e.audience) + '</div>' : '') +
           (e.frequency ? '<div>举办频率：' + esc(e.frequency) + '</div>' : '') +
