@@ -1,0 +1,10 @@
+{
+ "overseas_show": false,
+ "hk_show": false,
+ "poc_show": false,
+ "ended_show": true,
+ "scan_in_xt": false,
+ "gen_enabled": true,
+ "test_mode": true,
+ "mock_panel": true
+}
