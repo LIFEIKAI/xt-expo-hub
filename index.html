@@ -84,6 +84,12 @@ header .logo{width:56px;height:56px;border-radius:14px;flex:none}
 .ended-bar{display:flex;justify-content:space-between;align-items:center;background:var(--brand-tint);border:1px solid var(--peach);color:var(--blue-dark);border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:700;font-size:14px;cursor:pointer}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:40px;text-align:center;color:var(--muted)}
 /* modal */
+.psave{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:60;align-items:center;justify-content:center;padding:16px}
+.psave.open{display:flex}
+.psave-card{background:#fff;border-radius:14px;padding:14px;max-width:92vw;max-height:92vh;overflow:auto;text-align:center}
+.psave-card img{max-width:86vw;max-height:68vh;width:auto;height:auto;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px}
+.psave-tip{font-size:14px;font-weight:700;color:var(--brown);margin:10px 0 8px}
+.psave-tip span{font-size:12px;font-weight:400;color:var(--muted)}
 .mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;align-items:center;justify-content:center;padding:16px}
 .mask.open{display:flex}
 .modal{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
@@ -641,12 +647,29 @@ function buildPosterDataURL(){
 function downloadQr(){
   const url = buildPosterDataURL();
   if(!url) return;
+  if(/DingTalk/i.test(navigator.userAgent)){ showPosterSave(url); return; }
   const meta = curMeta || { code:'', short:curQrName };
   const a = document.createElement('a');
   a.href = url;
   a.download = (meta.short || '注册二维码') + '-' + (meta.code || '') + '.png';
   document.body.appendChild(a); a.click(); a.remove();
 }
+// 钉钉客户端沙箱禁 a.click() 下载：页内展示海报大图，长按保存兜底
+function showPosterSave(url){
+  let ov = document.getElementById('posterSave');
+  if(!ov){
+    ov = document.createElement('div');
+    ov.id = 'posterSave';
+    ov.className = 'psave';
+    ov.innerHTML = '<div class="psave-card"><img id="psaveImg" alt="注册二维码海报"><div class="psave-tip">📱 长按图片保存到相册<br><span>钉钉内不支持直接下载，保存后可转发客户</span></div><button class="btn btn-ghost btn-sm" id="psaveClose">关闭</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e=>{ if(e.target===ov) ov.classList.remove('open'); });
+    document.getElementById('psaveClose').addEventListener('click', ()=>ov.classList.remove('open'));
+  }
+  document.getElementById('psaveImg').src = url;
+  ov.classList.add('open');
+}
+window.__posterSave = showPosterSave;
 async function copyLink(){
   try{
     await navigator.clipboard.writeText(curLink);
