@@ -417,6 +417,7 @@ function render(){
     $('list').innerHTML = rows.length ? rows.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">没有符合条件的展会，换个筛选试试</div>';
   }
   $('fMonth').style.display = VIEW === 'all' ? '' : 'none';
+  const chk = $('fGen').closest('.chk'); if(chk) chk.style.display = VIEW === 'all' ? 'none' : '';
 }
 function applyTestScaffold(){
   const cfg = window.__DISP_CFG__ || {};
@@ -462,7 +463,7 @@ function cardHTML(e){
           (e.source_code ? '<div>businessSource：' + esc(e.source_code) + '</div>' : '') +
           '<div>官网：' + (e.website ? '<a href="' + esc(e.website) + '" target="_blank" rel="noopener">' + esc(e.website) + '</a>' : '暂未收录') + '</div>' +
         '</div>' +
-      '</div><div>' + btn + (deviceType()==='pc'||e.scope==='overseas'?'':'<div class="cond">📍 需授权定位·距展馆≤2km</div>') + '</div></div>' +
+      '</div>' + (VIEW === 'xt' ? '<div>' + btn + (deviceType()==='pc'||e.scope==='overseas'?'':'<div class="cond">📍 需授权定位·距展馆≤2km</div>') + '</div>' : '') + '</div>' +
     '</div>';
 }
 function toggleDetail(id, el){
@@ -707,7 +708,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 $('segView').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
   $('segView').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); VIEW = b.dataset.v;
-  F.region = F.city = ''; F.month = '';
+  F.region = F.city = ''; F.month = ''; F.gen = false; $('fGen').checked = false;
   refreshRegionCity(); render();
 }));
 $('segScope').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
