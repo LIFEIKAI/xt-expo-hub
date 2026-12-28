@@ -64,6 +64,7 @@ header .logo{width:56px;height:56px;border-radius:14px;flex:none}
 .b-确认{background:var(--green-bg);color:var(--green)}
 .b-推荐{background:var(--orange-bg);color:var(--orange)}
 .b-待定{background:var(--gray-bg);color:var(--gray)}
+.b-poc{background:var(--peach);color:var(--brown)}
 .b-test{background:var(--purple-bg);color:var(--purple)}
 .b-co{background:var(--gray-bg);color:var(--gray)}
 .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
@@ -228,7 +229,10 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
 // 静态外链版数据层：展会读同目录 events.json；生成记录存本机浏览器（正式版切服务端数据库）
 (function(){
   const origFetch = window.fetch.bind(window);
-  let cache = null;
+  let cache = null, cfgCache = null;
+  const DEFAULT_CFG = {overseas_show:false,hk_show:false,poc_show:false,ended_show:true,scan_in_xt:false,gen_enabled:true,test_mode:true,mock_panel:true};
+  const isHK = e => e.region1==='中国香港' || e.city==='香港';
+  async function dispCfg(){ if(!cfgCache){ try{ const r=await origFetch('display-config.json'); cfgCache=Object.assign({},DEFAULT_CFG,await r.json()); }catch(e){ cfgCache=Object.assign({},DEFAULT_CFG); } } return cfgCache; }
   const today = () => new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'});
   const addDays = (iso,n)=>new Date(new Date(iso+'T00:00:00Z').getTime()+n*86400000).toISOString().slice(0,10);
   const minusWD = (iso,n)=>{ let d=new Date(iso+'T00:00:00Z'); let left=n; while(left>0){ d=new Date(d.getTime()-86400000); const w=d.getUTCDay(); if(w!==0&&w!==6) left--; } return d.toISOString().slice(0,10); };
@@ -236,10 +240,11 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const GEO_LIMIT=2000;
   const havM=(la1,lo1,la2,lo2)=>{const R=6371000,r=Math.PI/180,dLa=(la2-la1)*r,dLo=(lo2-lo1)*r;const a=Math.sin(dLa/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dLo/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(a)));};
   const logAttempt=(rec)=>{try{const k='xt_geo_attempts';const arr=JSON.parse(localStorage.getItem(k)||'[]');arr.push(Object.assign({ts:new Date().toISOString()},rec));localStorage.setItem(k,JSON.stringify(arr.slice(-200)));}catch(e){}};
-  function elig(e,t){
+  function elig(e,t,cfg){
+    cfg = cfg || DEFAULT_CFG;
     if(!e.source_code) return {can:false,reason:'no_source',label:'source 码待配置'};
-    if(e.test_override) return {can:true,reason:null,label:'测试模式',gen_start:null,gen_end:null};
-    if(e.intent!=='确认') return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
+    if(e.test_override && cfg.test_mode) return {can:true,reason:null,label:'测试模式',gen_start:null,gen_end:null};
+    if(e.intent!=='确认' && !(e.intent==='推荐' && cfg.scan_in_xt)) return {can:false,reason:'not_confirmed',label:'暂不开放生成'};
     if(!e.start_date||!e.end_date) return {can:false,reason:'no_date',label:'展期待公布'};
     const gs=minusWD(e.start_date,PRE_WD), ge=addDays(e.end_date,POST_DAYS);
     if(t<gs) return {can:false,reason:'too_early',label:'开展前7个工作日开放生成',gen_start:gs,gen_end:ge};
@@ -249,22 +254,24 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   const resp = (ok,obj)=>({ok, json:async()=>obj});
   const recs = ()=>{ try{return JSON.parse(localStorage.getItem('xt_expo_records')||'[]');}catch(e){return [];} };
   const saveRecs = r=>{ try{localStorage.setItem('xt_expo_records', JSON.stringify(r));}catch(e){} };
-  async function events(){ if(!cache){ const r = await origFetch('events.json'); cache = (await r.json()).filter(e=>e.scope==='domestic'); } return cache; }
+  async function events(){ if(!cache){ const cfg = await dispCfg(); const r = await origFetch('events.json'); cache = (await r.json()).filter(e=>(cfg.overseas_show || e.scope==='domestic') && (cfg.hk_show || !isHK(e))); } return cache; }
   window.fetch = async (url, opts={}) => {
     const u = String(url);
     if(u.indexOf('/api/events')===0 || u.indexOf('api/events')===0){
-      const evs = await events(); const t=today(), h=addDays(t,30);
-      const out = evs.map(e=>{const g=elig(e,t);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label,gen_start:g.gen_start||null,gen_end:g.gen_end||null});});
+      const cfg = await dispCfg(); const evs = await events(); const t=today(), h=addDays(t,30);
+      const out = evs.map(e=>{const g=elig(e,t,cfg);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label,gen_start:g.gen_start||null,gen_end:g.gen_end||null});});
       out.sort((a,b)=>(a.start_date||'9999-99-99')<(b.start_date||'9999-99-99')?-1:((a.start_date||'9999-99-99')>(b.start_date||'9999-99-99')?1:(a.name<b.name?-1:1)));
-      return resp(true,{today:t,horizon:h,lookback:addDays(t,-POST_DAYS),window_days:30,events:out});
+      return resp(true,{today:t,horizon:h,lookback:addDays(t,-POST_DAYS),window_days:30,geo_config:{domestic:'enforce',overseas:'off'},display_config:cfg,events:out});
     }
     if(u.indexOf('/api/generate')===0){
       const b = JSON.parse(opts.body||'{}');
+      const cfg = await dispCfg();
+      if(!cfg.gen_enabled) return resp(false,{error:'生成通道临时关闭（管理员维护中），请稍后再试'});
       const code=String(b.code||'').trim(), id=String(b.event_id||'').trim();
       if(!/^\d{3,32}$/.test(code)) return resp(false,{error:'邀请码为纯数字（3–32位），非员工工号，请核对后重试'});
       const evs = await events(); const ev = evs.find(e=>e.id===id);
       if(!ev) return resp(false,{error:'活动不存在'});
-      const t=today(); const g=elig(ev,t);
+      const t=today(); const g=elig(ev,t,cfg);
       if(!g.can) return resp(false,{error:'该活动当前不可生成：'+g.label});
       const geo=b.geo||{}; const device=geo.device==='mobile'?'mobile':'pc';
       let glat=null,glng=null,gdist=null;
@@ -317,6 +324,8 @@ async function loadEvents(){
     const j = await r.json();
     if(!r.ok) throw new Error(j.error || '加载失败');
     EVENTS = j.events; TODAY = j.today; HORIZON = j.horizon; LOOKBACK = j.lookback || j.today; GEO_LIMIT = j.geo_limit_m || 2000; window.__GEO_CFG__ = j.geo_config || {domestic:'enforce',overseas:'off'};
+    window.__DISP_CFG__ = j.display_config || {overseas_show:false,hk_show:false,poc_show:false,ended_show:true,scan_in_xt:false,gen_enabled:true,test_mode:true,mock_panel:true};
+    applyTestScaffold();
     buildFilterOptions(); render();
   }catch(e){
     $('list').innerHTML = '<div class="empty">数据加载失败：' + esc(e.message) + '<br><br><button class="btn btn-ghost" onclick="loadEvents()">重试</button></div>';
@@ -340,7 +349,8 @@ function fillSelect(sel, values, placeholder){
 // 视图基础集：XT参展视图＝确认＋开展日在未来30天内（含展期中）＋闭展不超过14天（底部折叠区）
 function baseRows(){
   if(VIEW === 'all') return EVENTS;
-  return EVENTS.filter(e => e.test_override || (e.intent === '确认' && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= LOOKBACK));
+  const cfg = window.__DISP_CFG__ || {};
+  return EVENTS.filter(e => (e.test_override && cfg.test_mode !== false) || ((e.intent === '确认' || (cfg.scan_in_xt && e.intent === '推荐')) && e.start_date && e.end_date && e.start_date <= HORIZON && e.end_date >= LOOKBACK));
 }
 function buildFilterOptions(){ refreshRegionCity(); }
 function refreshRegionCity(){
@@ -398,8 +408,8 @@ function render(){
     const ended = rows.filter(e=>e.end_date < TODAY);
     $('stats').innerHTML = '近30天 XT 参展 <b>' + main.length + '</b> 场 · 通道开放 <b>' + rows.filter(e=>e.can_generate).length + '</b> 场 · 前两周已结束仍可申请 <b>' + ended.length + '</b> 场';
     let html = main.length ? main.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">近30天暂无确认参展活动</div>';
-    html += '<div class="ended-bar" onclick="toggleEnded()"><span>📁 前两周已结束 · 仍可申请链接（' + ended.length + '）</span><span id="endedCaret">▾</span></div>' +
-            '<div id="endedList" style="display:none">' + (ended.length ? ended.map(cardHTML).join('') : '<div class="empty">近两周暂无已结束活动</div>') + '</div>';
+    if((window.__DISP_CFG__||{}).ended_show !== false){ html += '<div class="ended-bar" onclick="toggleEnded()"><span>📁 前两周已结束 · 仍可申请链接（' + ended.length + '）</span><span id="endedCaret">▾</span></div>' +
+            '<div id="endedList" style="display:none">' + (ended.length ? ended.map(cardHTML).join('') : '<div class="empty">近两周暂无已结束活动</div>') + '</div>'; }
     $('list').innerHTML = html;
   }else{
     $('viewNote').textContent = '2027 全年外部展会搜集（国内·含港澳），含确认参展与评估待定场次；生成通道＝确认参展＋开展前7个工作日～闭展后14天';
@@ -407,6 +417,10 @@ function render(){
     $('list').innerHTML = rows.length ? rows.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">没有符合条件的展会，换个筛选试试</div>';
   }
   $('fMonth').style.display = VIEW === 'all' ? '' : 'none';
+}
+function applyTestScaffold(){
+  const cfg = window.__DISP_CFG__ || {};
+  const mw = document.getElementById('mockWrap'); if(mw) mw.style.display = cfg.mock_panel === false ? 'none' : '';
 }
 function toggleEnded(){
   const l = $('endedList'); const open = l.style.display !== 'none';
@@ -417,9 +431,12 @@ function cardHTML(e){
     const g = e.grade ? '<span class="badge b-grade-' + esc(e.grade) + '">' + esc(e.grade) + '级</span>' : '';
     const scope = '<span class="badge ' + (e.scope==='domestic'?'b-domestic':'b-overseas') + '">' + (e.scope==='domestic'?'国内':'海外') + '</span>';
     const co = (e.co_names && e.co_names.length) ? '<span class="badge b-co">同期' + (e.co_names.length+1) + '展联办</span>' : '';
-    const test = e.test_override ? '<span class="badge b-test">【测试场】</span>' : '';
+    const cfg = window.__DISP_CFG__ || {};
+    const test = (e.test_override && cfg.test_mode !== false) ? '<span class="badge b-test">【测试场】</span>' : '';
+    const poc = (VIEW === 'xt' && cfg.poc_show && e.poc_1228) ? '<span class="badge b-poc">POC · ' + esc(e.poc_1228) + '</span>' : '';
     let btn;
-    if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成</div>'+(e.scope==='overseas'?'':'<div class="cond">📍 且需授权定位·距展馆≤2km</div>')+'</div>'; }
+    if(cfg.gen_enabled === false){ btn = '<div><button class="btn" disabled>通道维护中</button><div class="block-label">生成通道临时关闭，请稍后再试</div></div>'; }
+    else if(deviceType()==='pc'){ btn='<div><button class="btn" disabled>仅手机端可生成</button><div class="block-label">链接和二维码仅可在手机端生成</div>'+(e.scope==='overseas'?'':'<div class="cond">📍 且需授权定位·距展馆≤2km</div>')+'</div>'; }
     else if(e.can_generate){
       btn = '<button class="btn btn-primary" onclick="openGen(\'' + e.id + '\')">生成专属链接</button>' + (e.end_date < TODAY ? '<div class="block-label">申请截止 ' + fmtMD(e.gen_end) + '</div>' : '');
     }else if(e.block_reason === 'too_early'){
@@ -433,7 +450,7 @@ function cardHTML(e){
     return '<div class="card">' +
       '<div class="top"><div style="flex:1">' +
         '<h3>' + esc(e.name) + '</h3>' +
-        '<div class="badges">' + g + scope + statusChip(e) + test + co + '</div>' +
+        '<div class="badges">' + g + scope + statusChip(e) + test + co + poc + '</div>' +
         '<div class="meta"><span>📅 <b>' + esc(dateLabel(e)) + '</b></span><span>📍 ' + esc([e.region1, e.city].filter(Boolean).join(' · ')) + '</span><span>🏛 ' + esc(e.venue || '展馆待定') + '</span>' + scale + '</div>' +
         '<span class="more" onclick="toggleDetail(\'' + e.id + '\', this)">展开详情 ▾</span>' +
         '<div class="detail" id="d-' + e.id + '">' +
@@ -507,6 +524,7 @@ function haversineM(lat1, lng1, lat2, lng2){
 function setGeoLine(text){ const el = $('mGeo'); el.textContent = text; el.style.display = text ? 'block' : 'none'; }
 
 async function doGenerate(){
+  if((window.__DISP_CFG__||{}).gen_enabled === false){ $('mErr').textContent = '生成通道临时关闭（管理员维护中），请稍后再试'; $('mErr').style.display='block'; return; }
   const code = $('mCode').value.trim();
   if(!/^\d{3,32}$/.test(code)){
     $('mErr').textContent = '邀请码为纯数字（3–32位），非员工工号，请核对后重试'; $('mErr').style.display = 'block'; return;
