@@ -831,7 +831,7 @@ function qr(url){
 function handoff(){
   if(embedded)return;
   handUrl=(location.hostname.endsWith('.intra.qwenwork.host')?location.origin:'https://p3xpa5exk-xtransfer.intra.qwenwork.host')+'/';
-  popup('仅手机端可生成','<div class="handBox"><div id="handQr" class="qr" role="img" aria-label="手机钉钉扫码打开正式页"></div><p class="handTip">'+icon('qr')+'用手机钉钉「扫一扫」申请</p><p class="note">扫码在手机钉钉内打开本页，生成专属链接与二维码。国内场次需授权定位且距展馆 2 公里内；海外场次免定位。</p><div class="dual"><button class="btn" data-act="copyHand">复制正式链接</button><button class="btn primary" data-act="close">知道了</button></div></div>');
+  popup('仅手机端可生成','<div class="handBox"><div id="handQr" class="qr" role="img" aria-label="手机钉钉扫码打开正式页"></div><p class="handTip">'+icon('qr')+'用手机钉钉「扫一扫」申请</p><p class="note">扫码时需保持内网开启（手机端「云枢」打开），并在手机钉钉内打开本页生成专属链接与二维码。国内场次需授权定位且距展馆 2 公里内；海外场次免定位。</p><div class="dual"><button class="btn" data-act="copyHand">复制正式链接</button><button class="btn primary" data-act="close">知道了</button></div></div>');
   new QRCode($('handQr'),{text:handUrl,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});
 }
 $('endTry').addEventListener('click',()=>$('tryBox').close());
