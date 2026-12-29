@@ -149,7 +149,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   <!-- 展会看板 -->
   <div class="panel active" id="panel-board">
     <div class="viewseg" id="segView">
-      <button data-v="xt" class="on">XT参展 · 近期</button>
+      <button data-v="xt" class="on">XT参展 · 近30天</button>
       <button data-v="all">2027全年外部展会清单</button>
     </div>
     <div class="viewnote" id="viewNote"></div>
@@ -199,7 +199,7 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
 
   <footer>
     数据来源：2027展会确认表（12.28版）＋全年外部展会评估表 · 定期更新<br>
-    生成规则：开展前7个自然日～闭展后14天可见可生成，闭展14天后下架 · 邀请码一人一码，请妥善保管
+    生成规则：生码通道＝开展前7个自然日～闭展后14天（闭展14天后下架）· 邀请码一人一码，请妥善保管
   </footer>
 </div>
 
@@ -264,10 +264,10 @@ footer{margin:28px 0 20px;font-size:12px;color:var(--muted);text-align:center}
   window.fetch = async (url, opts={}) => {
     const u = String(url);
     if(u.indexOf('/api/events')===0 || u.indexOf('api/events')===0){
-      const cfg = await dispCfg(); const evs = await events(); const t=today(), h=addDays(t,7);
+      const cfg = await dispCfg(); const evs = await events(); const t=today(), h=addDays(t,30);
       const out = evs.map(e=>{const g=elig(e,t,cfg);return Object.assign({},e,{can_generate:g.can,block_reason:g.reason,block_label:g.label,gen_start:g.gen_start||null,gen_end:g.gen_end||null});});
       out.sort((a,b)=>(a.start_date||'9999-99-99')<(b.start_date||'9999-99-99')?-1:((a.start_date||'9999-99-99')>(b.start_date||'9999-99-99')?1:(a.name<b.name?-1:1)));
-      return resp(true,{today:t,horizon:h,lookback:addDays(t,-POST_DAYS),window_days:7,geo_config:{domestic:'enforce',overseas:'off'},display_config:cfg,events:out});
+      return resp(true,{today:t,horizon:h,lookback:addDays(t,-POST_DAYS),window_days:30,geo_config:{domestic:'enforce',overseas:'off'},display_config:cfg,events:out});
     }
     if(u.indexOf('/api/generate')===0){
       const b = JSON.parse(opts.body||'{}');
@@ -339,7 +339,7 @@ async function loadEvents(){
 }
 
 // ---------- 筛选 ----------
-let VIEW = 'xt'; // xt=XT参展·近期（默认）；all=全年外部展会清单
+let VIEW = 'xt'; // xt=XT参展·近30天（默认）；all=全年外部展会清单
 const F = { scope:'', region:'', city:'', grade:'', scale:'', month:'', kw:'', gen:false };
 function monthOf(e){
   if(e.start_date) return Number(e.start_date.slice(5,7));
@@ -423,11 +423,11 @@ function fmtMD(iso){ return iso ? iso.slice(5).replace('-','.') : ''; }
 function render(){
   const rows = filtered();
   if(VIEW === 'xt'){
-    $('viewNote').textContent = 'XT 确认参展：开展前7个自然日～展期在主区；闭展后14天内在底部"前2周已结束·仍可生成"；闭展14天后下架不可见。生成需手机端＋授权定位＋展馆2km内（海外场除外）';
+    $('viewNote').textContent = 'XT 确认参展、开展日在未来30个自然天内（含展期中）；生码通道＝开展前7个自然日～闭展后14天，闭展14天后下架；生成需手机端＋授权定位＋展馆2km内（海外场除外）；底部可展开"前2周已结束·仍可生成"';
     const main = rows.filter(e=>e.end_date >= TODAY);
     const ended = rows.filter(e=>e.end_date < TODAY);
-    $('stats').innerHTML = '近期 XT 参展 <b>' + main.length + '</b> 场 · 通道开放 <b>' + rows.filter(e=>e.can_generate).length + '</b> 场 · 前2周已结束仍可生成 <b>' + ended.length + '</b> 场';
-    let html = main.length ? main.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">近期暂无确认参展活动</div>';
+    $('stats').innerHTML = '近30天 XT 参展 <b>' + main.length + '</b> 场 · 通道开放 <b>' + rows.filter(e=>e.can_generate).length + '</b> 场 · 前2周已结束仍可生成 <b>' + ended.length + '</b> 场';
+    let html = main.length ? main.map(cardHTML).join('') : '<div class="empty"><img class="empty-mascot" src="mascot.png" alt="">近30天暂无确认参展活动</div>';
     if((window.__DISP_CFG__||{}).ended_show !== false){ html += '<div class="ended-bar" onclick="toggleEnded()"><span>📁 前2周已结束 · 仍可生成（' + ended.length + '）</span><span id="endedCaret">▾</span></div>' +
             '<div id="endedList" style="display:none">' + (ended.length ? ended.map(cardHTML).join('') : '<div class="empty">前2周暂无已结束活动</div>') + '</div>'; }
     $('list').innerHTML = html;
