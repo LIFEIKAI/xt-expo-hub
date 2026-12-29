@@ -506,6 +506,9 @@ body{overflow-x:clip}
 @media(max-width:900px){.topbar{gap:16px}.topbar nav{gap:16px}.topbar nav button{font-size:14px}}
 .nav-short{display:none}
 @media(max-width:767px){.nav-long{display:none}.nav-short{display:inline}}
+.handBox{text-align:center}
+.handBox .qr{margin:8px auto;display:flex;justify-content:center}
+.handTip{font-weight:700;color:var(--brown);display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -648,6 +651,7 @@ const badCode='请输入 3 至 6 位数字邀请码，请勿填写工号。';
 const keys=['region','city','grade','scale','month'],perPage=12;
 let page='recent',index=1,desc=false,filterSnapshot=null,pastOpen=false,mock='真实GPS',todayISO=today();
 let current=null,queryCode='',lastCode='',generation=0;
+let handUrl='';
 document.body.classList.toggle('phone',phone);
 function eligible(e,d=todayISO){
   if(!CFG.gen_enabled)return {label:'通道维护中'};
@@ -826,7 +830,9 @@ function qr(url){
 }
 function handoff(){
   if(embedded)return;
-  popup('仅手机端可生成','<p>链接和二维码仅可在手机端生成，请用手机打开本页后操作。</p><p class="note">国内场次还需授权定位、且距展馆 2 公里内；海外场次免定位。</p><button class="btn primary" data-act="close">知道了</button>');
+  handUrl=(location.hostname.endsWith('.intra.qwenwork.host')?location.origin:'https://p3xpa5exk-xtransfer.intra.qwenwork.host')+'/';
+  popup('仅手机端可生成','<div class="handBox"><div id="handQr" class="qr" role="img" aria-label="手机钉钉扫码打开正式页"></div><p class="handTip">'+icon('qr')+'用手机钉钉「扫一扫」申请</p><p class="note">扫码在手机钉钉内打开本页，生成专属链接与二维码。国内场次需授权定位且距展馆 2 公里内；海外场次免定位。</p><div class="dual"><button class="btn" data-act="copyHand">复制正式链接</button><button class="btn primary" data-act="close">知道了</button></div></div>');
+  new QRCode($('handQr'),{text:handUrl,width:200,height:200,correctLevel:QRCode.CorrectLevel.M});
 }
 $('endTry').addEventListener('click',()=>$('tryBox').close());
 $('tryBox').addEventListener('close',()=>{
@@ -981,6 +987,7 @@ document.addEventListener('click',ev=>{
   switch(b.dataset.act){
     case 'rules':rules();break;
     case 'handoff':handoff();break;
+    case 'copyHand':copy(handUrl,b);break;
 
     case 'close':closeModal();break;
     case 'mock':mockMenu();break;
