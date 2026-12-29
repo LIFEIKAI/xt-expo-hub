@@ -910,9 +910,6 @@ function askCode(e){
     const box=$('code'),code=box.value.trim(),btn=ev.currentTarget.querySelector('button'),g=eligible(e,today()),ticket=++generation;
     if(!validCode(code)){box.setAttribute('aria-invalid','true');$('err').textContent=badCode;box.focus();return}
     box.removeAttribute('aria-invalid');
-    if(location.port==='8090'||location.hostname.endsWith('.intra.qwenwork.host')){
-      try{const vr=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const vj=await vr.json();if(!vj.ok){box.setAttribute('aria-invalid','true');$('err').textContent=vj.error;box.focus();return}}catch(_){}
-    }
     if(!g.can||!phone){$('err').textContent=g.label;return}
     $('err').textContent='';btn.disabled=box.disabled=true;btn.textContent='正在校验位置…';
     try{
