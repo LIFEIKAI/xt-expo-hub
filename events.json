@@ -197,7 +197,7 @@
   "region1_raw": "北京市",
   "city": "北京",
   "city_raw": "北京市",
-  "venue": null,
+  "venue": "中国国际展览中心（顺义馆）",
   "exhibitor_count": 800,
   "exhibitor_raw": "800",
   "audience": null,
@@ -213,9 +213,10 @@
   "final_intent": "不去",
   "confirm_status": "原计划",
   "event_status": "确认举办",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 40.0689,
+  "venue_lng": 116.5431,
+  "venue_confidence": "high"
  },
  {
   "id": "31f629ab1cc8",
@@ -448,7 +449,7 @@
   "region1_raw": "山东省",
   "city": "济宁",
   "city_raw": "济宁市",
-  "venue": null,
+  "venue": "济宁高新国际会展中心",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -464,9 +465,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 35.418,
+  "venue_lng": 116.6183,
+  "venue_confidence": "low"
  },
  {
   "id": "e20183718481",
@@ -814,7 +816,7 @@
   "region1_raw": "山东省",
   "city": "济宁",
   "city_raw": "济宁市",
-  "venue": null,
+  "venue": "济宁全球工程机械跨境电商集散中心（黄王路336号）",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -830,9 +832,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 35.4614525,
+  "venue_lng": 116.7490889,
+  "venue_confidence": "low"
  },
  {
   "id": "74b2468be2f1",
@@ -2041,7 +2044,7 @@
   "region1_raw": "上海市",
   "city": "上海",
   "city_raw": "国家会展中心（上海）",
-  "venue": "5000+参展商",
+  "venue": "国家会展中心（上海）",
   "exhibitor_count": 5000,
   "exhibitor_raw": "5000",
   "audience": null,
@@ -2058,9 +2061,10 @@
   "final_intent": "待定（排队中）",
   "confirm_status": "原计划",
   "event_status": "确认举办",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 31.1917,
+  "venue_lng": 121.2975,
+  "venue_confidence": "high"
  },
  {
   "id": "e0acab9276c5",
@@ -3498,7 +3502,7 @@
   "region1_raw": "广东省",
   "city": "广州",
   "city_raw": "广州市",
-  "venue": null,
+  "venue": "保利世贸博览馆",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -3514,9 +3518,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "原计划",
   "event_status": "确认举办",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 23.0999,
+  "venue_lng": 113.3609,
+  "venue_confidence": "high"
  },
  {
   "id": "1ddd0a0d0d7b",
@@ -4130,7 +4135,7 @@
   "region1_raw": "山东省",
   "city": "青岛",
   "city_raw": "青岛市",
-  "venue": null,
+  "venue": "红岛国际会展中心",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -4146,9 +4151,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 36.2291,
+  "venue_lng": 120.2068,
+  "venue_confidence": "medium"
  },
  {
   "id": "9428eed7388c",
@@ -5466,7 +5472,7 @@
   "region1_raw": "浙江省",
   "city": "宁波",
   "city_raw": "宁波市",
-  "venue": null,
+  "venue": "宁波国际会展中心",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -5482,9 +5488,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 29.8766,
+  "venue_lng": 121.6109,
+  "venue_confidence": "high"
  },
  {
   "id": "0e129d80c645",
@@ -5660,7 +5667,7 @@
   "region1_raw": "河南省",
   "city": "郑州",
   "city_raw": "郑州市",
-  "venue": null,
+  "venue": "郑州国际会展中心",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -5676,9 +5683,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 34.7732,
+  "venue_lng": 113.7244,
+  "venue_confidence": "high"
  },
  {
   "id": "b0e63d16b13b",
@@ -6320,7 +6328,7 @@
   "region1_raw": "江苏省",
   "city": "南通",
   "city_raw": "南通市",
-  "venue": null,
+  "venue": "南通国际会展中心",
   "exhibitor_count": 500,
   "exhibitor_raw": "500",
   "audience": null,
@@ -6336,9 +6344,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 31.9713,
+  "venue_lng": 120.9298,
+  "venue_confidence": "high"
  },
  {
   "id": "3f51bd0aa7c9",
@@ -7096,9 +7105,9 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "确认举办",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_lat": 27.867033,
+  "venue_lng": 113.1905219,
+  "venue_confidence": "low"
  },
  {
   "id": "94478b9c307f",
@@ -7536,7 +7545,7 @@
   "region1_raw": "山东省",
   "city": "临沂",
   "city_raw": "临沂市",
-  "venue": null,
+  "venue": "临沂国际博览中心",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -7552,9 +7561,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 35.1194698,
+  "venue_lng": 118.2703114,
+  "venue_confidence": "high"
  },
  {
   "id": "ad2940bb3598",
@@ -7602,7 +7612,7 @@
   "region1_raw": "广东省",
   "city": "潮州",
   "city_raw": "潮州市",
-  "venue": null,
+  "venue": "潮州国际会展中心",
   "exhibitor_count": null,
   "exhibitor_raw": "",
   "audience": null,
@@ -7618,9 +7628,10 @@
   "final_intent": "待定（评估中）",
   "confirm_status": "区域新增",
   "event_status": "",
-  "venue_lat": null,
-  "venue_lng": null,
-  "venue_confidence": null
+  "venue_source": "official-announcement-20261228",
+  "venue_lat": 23.6755265,
+  "venue_lng": 116.6659898,
+  "venue_confidence": "low"
  },
  {
   "id": "d650ecb3db81",
