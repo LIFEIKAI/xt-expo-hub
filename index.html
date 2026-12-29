@@ -509,6 +509,9 @@ body{overflow-x:clip}
 .handBox{text-align:center}
 .handBox .qr{margin:8px auto;display:flex;justify-content:center}
 .handTip{font-weight:700;color:var(--brown);display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
+.pcNotice{display:inline-flex;align-items:center;gap:6px;color:var(--brown);font-size:13px;font-weight:600}
+.listNote{font-size:13px;color:var(--muted);margin:10px 0 2px}
+@media(max-width:767px){.pcNotice{display:none}}
 </style>
 </head>
 <body>
@@ -541,7 +544,7 @@ body{overflow-x:clip}
     <button data-page="all"><span class="nav-long">2027全年外部展会清单</span><span class="nav-short">展会清单</span></button>
     <button data-page="records"><span class="nav-long">我的生成记录</span><span class="nav-short">生成记录</span></button>
   </nav></div>
-  <div class="headtools"><button class="plain help" data-act="rules"><svg class="ico"><use href="#i-help"/></svg>生码规则</button><button class="btn primary handoff" data-act="handoff"><svg class="ico"><use href="#i-phone"/></svg>仅手机端可生成</button></div>
+  <div class="headtools"><button class="plain help" data-act="rules"><svg class="ico"><use href="#i-help"/></svg>生码规则</button><span class="pcNotice"><svg class="ico"><use href="#i-phone"/></svg>网页端仅供信息浏览 · 专属链接请用手机进入</span></div>
 </div>
 </header>
 <main>
@@ -575,6 +578,7 @@ body{overflow-x:clip}
     <button class="plain sort" id="sort" data-act="sort"><svg class="ico"><use href="#i-sort"/></svg><span>开展时间</span></button>
   </div>
 </div>
+<div id="listNote" class="listNote"></div>
 <div id="results"></div>
 <div id="past"></div>
 <div id="pagination"></div>
@@ -740,6 +744,7 @@ function fillPages(count){
 }
 function render(){
   if(page==='records')return;
+  const ln=$('listNote');if(ln){ln.textContent=page==='recent'?'仅展示 XT 确认参展、近 30 天内开展或展期中的展会；闭展 14 天内可在底部折叠区继续生码。':'';ln.hidden=page!=='recent';}
   const all=page==='all',rows=filtered(),main=all?rows:rows.filter(e=>e.end_date>=todayISO),past=all?[]:rows.filter(e=>e.end_date<todayISO);
   const tests=main.filter(test).length,chosen=keys.filter(k=>$(k).value);
   $('nFilter').textContent=chosen.length||'';
@@ -846,11 +851,9 @@ $('tryBox').addEventListener('click',e=>{
 });
 $('again').addEventListener('click',()=>{$('handset').srcdoc=mobilePage});
 function rules(){
-  popup('生码规则','<h3>哪些展会可以生成？</h3><p>近期列表展示 XT 已确认、未来 30 天内开展或正在进行的展会。常规通道从开展前 7 天开放，至闭展后第 14 天结束，按北京时间计算。最近结束的展会在列表下方。</p>'+
-    '<h3>怎样生成专属链接？</h3><p>在手机上选择通道开放的展会，输入 3 至 6 位数字邀请码并授权定位。国内场次须在展馆 2 公里内。生成后可复制链接或保存二维码。</p>'+
-    '<h3>如何找回二维码？</h3><p>在本次预览中打开「我的生成记录」，用原邀请码查询。同一展会重复生成会更新原记录。</p>'+
-    '<p class="note">手机端生码默认必须授权真实定位；测试场可在页尾切模拟地标体验。记录保存在本机浏览器。</p>'+
-    '<button class="btn primary" data-act="'+(phone?'close':'handoff')+'">'+'知道了'+'</button>');
+  popup('生码规则','<p>在手机上输入数字邀请码并授权定位，须在展馆 2 公里内；生成后可复制链接或保存二维码。</p>'+
+    '<p class="note">找回：在「我的生成记录」用原邀请码查询。测试场可在页尾切模拟地标体验；记录保存在本机浏览器。</p>'+
+    '<button class="btn primary" data-act="close">知道了</button>');
 }
 const pois={'广州广铝国际中心':[23.1066,113.3423],'广州南丰汇商场':[23.0986,113.3663],'广州天河体育中心':[23.1405,113.3194],'上海万硕大厦':[31.2586,121.5086],'上海龙阳路地铁站':[31.2036,121.5576],'上海源深体育中心':[31.2348,121.5348]};
 const mockOn=CFG.mock_panel&&CFG.test_mode;
@@ -907,6 +910,9 @@ function askCode(e){
     const box=$('code'),code=box.value.trim(),btn=ev.currentTarget.querySelector('button'),g=eligible(e,today()),ticket=++generation;
     if(!validCode(code)){box.setAttribute('aria-invalid','true');$('err').textContent=badCode;box.focus();return}
     box.removeAttribute('aria-invalid');
+    if(location.port==='8090'||location.hostname.endsWith('.intra.qwenwork.host')){
+      try{const vr=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});const vj=await vr.json();if(!vj.ok){box.setAttribute('aria-invalid','true');$('err').textContent=vj.error;box.focus();return}}catch(_){}
+    }
     if(!g.can||!phone){$('err').textContent=g.label;return}
     $('err').textContent='';btn.disabled=box.disabled=true;btn.textContent='正在校验位置…';
     try{
