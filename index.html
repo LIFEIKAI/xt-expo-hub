@@ -489,6 +489,10 @@ body.mocking{padding-bottom:64px}
 .tag.poc{background:var(--xt-color-primary-2);color:var(--xt-color-primary-9)}
 .web{margin-top:8px}
 .web a{display:inline-flex;align-items:center;gap:6px;color:var(--act)}
+.fold{display:flex;align-items:center;gap:8px;width:100%;background:var(--xt-color-primary-1);border:1px solid var(--xt-color-primary-2);color:var(--xt-color-primary-9);border-radius:8px;padding:12px 16px;font-weight:600;font-size:14px}
+.fold .ico{width:16px;height:16px;flex:none}
+.fold b{font-weight:700}
+.fold .chev{margin-left:auto}
 .mascot{animation:xt-float 4.5s ease-in-out infinite}
 .empty img{animation:xt-float 4.5s ease-in-out infinite}
 @keyframes xt-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
@@ -565,7 +569,7 @@ body.mocking{padding-bottom:64px}
 <section id="records" hidden>
   <h2>我的生成记录</h2>
   <p>输入生成时使用的数字邀请码，查看本次预览中生成的专属链接和二维码。</p>
-  <form id="lookup"><input id="recCode" maxlength="32" inputmode="numeric" aria-label="邀请码" placeholder="输入测试邀请码" autocomplete="off"><button class="btn primary" type="submit">查询记录</button></form>
+  <form id="lookup"><input id="recCode" maxlength="6" inputmode="numeric" aria-label="邀请码" placeholder="输入测试邀请码" autocomplete="off"><button class="btn primary" type="submit">查询记录</button></form>
   <div id="recList" aria-live="polite"></div>
 </section>
 </div>
@@ -629,8 +633,8 @@ const dateLabel=e=>e.start_date&&e.end_date?e.start_date.replaceAll('-','.')+' �
 const test=e=>CFG.test_mode&&e.test_override;
 const official=e=>e.intent==='确认'||(CFG.scan_in_xt&&e.intent==='推荐');
 const byID=new Map(RAW.map(e=>[e.id,e]));
-const validCode=s=>/^\d{3,32}$/.test(s);
-const badCode='请输入 3 至 32 位数字邀请码，请勿填写工号。';
+const validCode=s=>/^\d{3,6}$/.test(s);
+const badCode='请输入 3 至 6 位数字邀请码，请勿填写工号。';
 const keys=['region','city','grade','scale','month'],perPage=12;
 let page='recent',index=1,desc=false,filterSnapshot=null,pastOpen=false,mock='真实GPS',todayISO=today();
 let current=null,queryCode='',lastCode='',generation=0;
@@ -737,7 +741,7 @@ function render(){
   const noItems=main.length?'':hasFilters?empty('没有匹配的展会','试试其他关键词，或清除筛选条件。','<button class="btn" data-act="reset">清空条件</button>'+(!all?'<button class="btn primary" data-act="more">在全年展会中查找</button>':'')):
     empty('近期暂无参展计划','查看全年展会，提前安排拜访。','<button class="btn primary" data-page="all">查看全年展会</button>');
   $('results').innerHTML=main.length?main.slice((index-1)*perPage,index*perPage).map(card).join(''):noItems;
-  $('past').innerHTML=CFG.ended_show?'<button class="fold" data-act="fold" aria-expanded="'+pastOpen+'">前2周已结束 · 仍可生成（'+past.length+'）'+icon('down','chev')+'</button><div id="pastList" '+(pastOpen?'':'hidden')+'>'+(past.length?past.map(card).join(''):'<div class="empty">前2周暂无已结束活动</div>')+'</div>':'';
+  $('past').innerHTML=CFG.ended_show?'<button class="fold" data-act="fold" aria-expanded="'+pastOpen+'">'+icon('time')+'前2周已结束 · 仍可生成 <b>（'+past.length+'）</b>'+icon('down','chev')+'</button><div id="pastList" '+(pastOpen?'':'hidden')+'>'+(past.length?past.map(card).join(''):'<div class="empty">前2周暂无已结束活动</div>')+'</div>':'';
   fillPages(main.length);
 }
 function refresh(){index=1;render()}
@@ -826,7 +830,7 @@ $('tryBox').addEventListener('click',e=>{
 $('again').addEventListener('click',()=>{$('handset').srcdoc=mobilePage});
 function rules(){
   popup('生码规则','<h3>哪些展会可以生成？</h3><p>近期列表展示 XT 已确认、未来 30 天内开展或正在进行的展会。常规通道从开展前 7 天开放，至闭展后第 14 天结束，按北京时间计算。最近结束的展会在列表下方。</p>'+
-    '<h3>怎样生成专属链接？</h3><p>在手机上选择通道开放的展会，输入 3 至 32 位数字邀请码并授权定位。国内场次须在展馆 2 公里内。生成后可复制链接或保存二维码。</p>'+
+    '<h3>怎样生成专属链接？</h3><p>在手机上选择通道开放的展会，输入 3 至 6 位数字邀请码并授权定位。国内场次须在展馆 2 公里内。生成后可复制链接或保存二维码。</p>'+
     '<h3>如何找回二维码？</h3><p>在本次预览中打开「我的生成记录」，用原邀请码查询。同一展会重复生成会更新原记录。</p>'+
     '<p class="note">手机端生码默认必须授权真实定位；测试场可在页尾切模拟地标体验。记录保存在本机浏览器。</p>'+
     '<button class="btn primary" data-act="'+(phone?'close':'handoff')+'">'+'知道了'+'</button>');
@@ -878,7 +882,7 @@ function makeLink(r){return 'https://www.xtransfer.cn/register?businessSource='+
 function askCode(e){
   if(!phone)return handoff();
   popup('生成专属链接','<h3>'+esc(e.name)+'</h3><p>'+esc(dateLabel(e))+' · '+esc(e.venue)+'</p>'+
-    '<form id="generate"><label for="code">数字邀请码</label><input type="text" id="code" inputmode="numeric" maxlength="32" placeholder="输入数字邀请码（非工号）" autocomplete="off" value="'+esc(lastCode)+'">'+
+    '<form id="generate"><label for="code">数字邀请码</label><input type="text" id="code" inputmode="numeric" maxlength="6" placeholder="输入数字邀请码（非工号）" autocomplete="off" value="'+esc(lastCode)+'">'+
     '<div id="err" class="err" role="alert"></div><p class="note">'+(test(e)?(mock==='真实GPS'?'将请求真实定位授权（手机需允许定位）。</p>':'模拟位置 · '+esc(mock)+'，可在页尾切换。</p>'):'将请求手机真实定位：国内需授权且距展馆 2 公里内。</p>')+
     '<button class="btn primary" type="submit">'+icon('qr')+'生成链接和二维码</button></form>');
   $('generate').addEventListener('submit',async ev=>{
