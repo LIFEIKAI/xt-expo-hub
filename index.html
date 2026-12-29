@@ -496,6 +496,14 @@ body.mocking{padding-bottom:64px}
 .mascot{animation:xt-float 4.5s ease-in-out infinite}
 .empty img{animation:xt-float 4.5s ease-in-out infinite}
 @keyframes xt-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
+
+/* ===== 移动端一屏适配修正（2026-12-29）：右侧溢出处置 ===== */
+body{overflow-x:clip}
+.actions .status{max-width:none}
+.dateMobile{padding-right:132px}
+#miniNav nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#miniNav nav::-webkit-scrollbar{display:none}
+@media(max-width:900px){.topbar{gap:16px}.topbar nav{gap:16px}.topbar nav button{font-size:14px}}
 </style>
 </head>
 <body>
