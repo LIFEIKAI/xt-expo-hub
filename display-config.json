@@ -1,7 +1,7 @@
 {
  "overseas_show": false,
  "hk_show": false,
- "poc_show": false,
+ "poc_show": true,
  "ended_show": true,
  "scan_in_xt": false,
  "gen_enabled": true,
