@@ -545,7 +545,7 @@ body{overflow-x:clip}
     <button data-page="all"><span class="nav-long">2027全国外贸展会清单</span><span class="nav-short">全国外贸展会清单</span></button>
     <button data-page="records"><span class="nav-long">我的生成记录</span><span class="nav-short">生成记录</span></button>
   </nav></div>
-  <div class="headtools"><button class="plain help" data-act="rules"><svg class="ico"><use href="#i-help"/></svg>生码规则</button><span class="pcNotice"><svg class="ico"><use href="#i-phone"/></svg>网页端仅供信息浏览 · 生成链接请用手机进入</span></div>
+  <div class="headtools"><button class="plain help" data-act="rules"><svg class="ico"><use href="#i-help"/></svg>生码规则</button><span class="pcNotice"><svg class="ico"><use href="#i-phone"/></svg><span id="pcNoticeText">网页端仅供信息浏览 · 生成链接请用手机进入</span></span></div>
 </div>
 </header>
 <main>
@@ -752,7 +752,8 @@ function fillPages(count){
 }
 function render(){
   if(page==='records')return;
-  const ln=$('listNote');if(ln){ln.textContent=page==='recent'?'仅展示 XT 确认参展、近 30 天内开展或展期中的展会；闭展 14 天内可在底部折叠区继续生码。':'';ln.hidden=page!=='recent';}
+  const ln=$('listNote');if(ln){ln.textContent=page==='recent'?((CFG.copy&&CFG.copy.listNote)||'仅展示 XT 确认参展、近 30 天内开展或展期中的展会；闭展 14 天内可在底部折叠区继续生码。'):'';ln.hidden=page!=='recent';}
+  const pn=$('pcNoticeText');if(pn)pn.textContent=(CFG.copy&&CFG.copy.pcNotice)||'网页端仅供信息浏览 · 生成链接请用手机进入';
   const all=page==='all',rows=filtered(),main=all?rows:rows.filter(e=>e.end_date>=todayISO),past=all?[]:rows.filter(e=>e.end_date<todayISO);
   const tests=main.filter(test).length,chosen=keys.filter(k=>$(k).value);
   $('nFilter').textContent=chosen.length||'';
@@ -859,7 +860,7 @@ $('tryBox').addEventListener('click',e=>{
 });
 $('again').addEventListener('click',()=>{$('handset').srcdoc=mobilePage});
 function rules(){
-  popup('生码规则','<p>在手机上输入数字邀请码并授权定位，须在展馆 2 公里内；生成后可复制链接或保存二维码。</p>'+
+  popup('生码规则','<p>'+((CFG.copy&&CFG.copy.rules)||'在手机上输入数字邀请码并授权定位，须在展馆 2 公里内；生成后可复制链接或保存二维码。')+'</p>'+
     '<p class="note">找回：在「我的生成记录」用原邀请码查询。测试场可在页尾切模拟地标体验；记录保存在本机浏览器。</p>'+
     '<button class="btn primary" data-act="close">知道了</button>');
 }
