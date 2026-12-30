@@ -6,5 +6,10 @@
  "scan_in_xt": false,
  "gen_enabled": true,
  "test_mode": true,
- "mock_panel": true
+ "mock_panel": true,
+ "copy": {
+  "listNote": "仅展示 XT 确认参展、近 30 天内开展或展期中的展会；闭展 14 天内可在底部折叠区继续生码。",
+  "rules": "在手机上输入数字邀请码并授权定位，须在展馆 2 公里内；生成后可复制链接或保存二维码。",
+  "pcNotice": "网页端仅供信息浏览 · 生成链接请用手机进入"
+ }
 }
