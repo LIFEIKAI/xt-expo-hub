@@ -4499,7 +4499,7 @@
   "end_date": "2027-06-12",
   "website": "https://gile.gymf.com.cn",
   "source_code": "270609gzgyz",
-  "test_override": true,
+  "test_override": false,
   "co_names": [],
   "final_intent": "参展",
   "confirm_status": "原计划",
